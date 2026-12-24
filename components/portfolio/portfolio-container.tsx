@@ -9,7 +9,7 @@ import ProjectsSection from "@/components/portfolio/projects-section"
 import SkillsGrid from "@/components/portfolio/skills-grid"
 import ContactForm from "@/components/portfolio/contact-form"
 import ChatBot from "@/components/chat/chat-bot"
-import { PROFILE } from "@/lib/portfolio-data"
+import { IMPACT_PILLARS, PROFILE } from "@/lib/portfolio-data"
 
 const MemoizedHeroThreeCore = memo(HeroThreeCore)
 const MemoizedBioSection = memo(BioSection)
@@ -77,7 +77,7 @@ export default function PortfolioContainer() {
               className="lg:col-span-7 flex flex-col gap-6"
             >
               <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
-                Medicina Diagnóstica · Infraestrutura · Open Source
+                Analista de Sistemas · Infraestrutura Zero-Trust · Segurança de IA
               </span>
 
               <h1 className="font-display text-5xl sm:text-6xl xl:text-[64px] font-normal text-[#E2E2E8] leading-[1.06] tracking-[-0.025em] text-balance">
@@ -85,32 +85,48 @@ export default function PortfolioContainer() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#D3C4B4] max-w-2xl leading-[1.65]">
-                Analista de Sistemas na área de medicina diagnóstica no Brasil, formado em ADS e cursando pós-graduação em Engenharia de Software. Vim da linha de frente de redes e infraestrutura (FortiGate, pfSense, switches Aruba, VLANs, Active Directory, XCP-ng, Linux) e, no tempo livre, faço ferramentas open-source gratuitas que rodam direto no navegador, sem rastreamento.
+                Analista de Sistemas atuando em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino vivência real na linha de frente de redes e servidores (FortiGate, pfSense, switches Aruba, VLANs, Active Directory, XCP-ng e Linux) com desenvolvimento em Python, TypeScript e Go — projetando sistemas confiáveis, seguros por padrão e aderentes à LGPD.
               </p>
 
               {/* Primary & Secondary Architectural Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
-                  onClick={() => scrollToSection("diretorio")}
+                  onClick={() => scrollToSection("projects")}
                   className="inline-flex items-center justify-center gap-2 bg-[#EFBE74] text-[#432C00] px-6 py-3 rounded-[4px] font-mono text-xs font-semibold uppercase tracking-[0.08em] hover:bg-[#C89B54] transition-colors duration-150"
                 >
-                  Explorar 24 Projetos
+                  Ver Projetos &amp; Arquitetura
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("contact")}
+                  className="inline-flex items-center justify-center gap-2 bg-[#282A2E] text-[#E2E2E8] border border-[#4F4539] px-5 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
+                >
+                  Contato &amp; Oportunidades
                 </button>
 
                 <a
                   href={PROFILE.hub3d}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#282A2E] text-[#E2E2E8] border border-[#4F4539] px-6 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
+                  className="inline-flex items-center justify-center gap-2 bg-[#1A1C20] text-[#D3C4B4] border border-[#4F4539] px-4 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
                 >
                   <Box className="w-4 h-4 text-[#EFBE74]" />
-                  Hub 3D em Tela Cheia
+                  Hub 3D ↗
                 </a>
               </div>
 
               {/* Hairline-Separated Mono Social Links */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 border-t border-[#4F4539]/70 font-mono text-xs">
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#EFBE74] hover:underline"
+                >
+                  LinkedIn (osintpaw) ↗
+                </a>
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -118,14 +134,6 @@ export default function PortfolioContainer() {
                   className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors duration-150"
                 >
                   GitHub (@WallisonWS)
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors duration-150"
-                >
-                  LinkedIn (osintpaw)
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
@@ -137,7 +145,7 @@ export default function PortfolioContainer() {
                   href={PROFILE.sponsors}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#EFBE74] hover:underline"
+                  className="text-[#9B8F7F] hover:text-[#EFBE74] transition-colors duration-150"
                 >
                   GitHub Sponsors
                 </a>
@@ -156,33 +164,37 @@ export default function PortfolioContainer() {
           </div>
         </div>
 
-        {/* Option A — Bottom Full-Width Architectural Telemetry Strip */}
+        {/* Option A — Bottom Full-Width Executive Value Pillars Strip */}
         <div className="relative z-10 w-full bg-[#0C0E12]/95 border-t border-[#4F4539]">
-          <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:pl-12 lg:pr-52 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
-              <span className="font-display text-2xl text-[#EFBE74] tabular-nums">24+</span>
-              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
-                Projetos no GitHub
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
-              <span className="font-display text-2xl text-[#E2E2E8] tabular-nums">22</span>
-              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
-                Apps no navegador
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
-              <span className="font-display text-2xl text-[#E2E2E8] tabular-nums">0</span>
-              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
-                Coleta de dados (LGPD)
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-display text-2xl text-[#A6C9FA]">Infra → Dev</span>
-              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
-                Trajetória
-              </span>
-            </div>
+          <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:pl-12 lg:pr-52 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0">
+            {IMPACT_PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className={`flex flex-col gap-1 ${
+                  idx < IMPACT_PILLARS.length - 1
+                    ? "lg:border-r lg:border-[#4F4539] lg:pr-6"
+                    : ""
+                } ${idx > 0 ? "lg:pl-6" : ""}`}
+              >
+                <span className="font-mono text-[10px] text-[#9B8F7F] uppercase tracking-[0.12em]">
+                  {pillar.eyebrow}
+                </span>
+                <span
+                  className={`font-display text-lg leading-tight ${
+                    pillar.accent === "brass"
+                      ? "text-[#EFBE74]"
+                      : pillar.accent === "sky"
+                        ? "text-[#A6C9FA]"
+                        : "text-[#E2E2E8]"
+                  }`}
+                >
+                  {pillar.title}
+                </span>
+                <span className="text-xs text-[#D3C4B4] leading-snug">
+                  {pillar.detail}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -198,10 +210,10 @@ export default function PortfolioContainer() {
         <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
           <div className="mb-10">
             <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em] block mb-2">
-              Stack Técnico
+              Domínios de Atuação
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
-              Competências &amp; Ferramentas
+              Stack &amp; Competências Técnicas
             </h2>
           </div>
 

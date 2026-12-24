@@ -465,7 +465,7 @@ export default function HeroThreeCore() {
 
             <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none">
               <span className="font-mono text-[11px] text-[#D3C4B4]">
-                TOPOLOGIA ZERO-TRUST · 24 NÓS
+                ARQUITETURA INTERATIVA · ZERO-TRUST
               </span>
               <span className="font-mono text-[11px] text-[#EFBE74]">
                 WEBGL / MOUSE

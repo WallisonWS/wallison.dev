@@ -28,9 +28,9 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-[#D3C4B4] leading-relaxed max-w-md">
-              Analista de Sistemas no Brasil com base prática em redes e infraestrutura.
-              Ferramentas open-source gratuitas e sem rastreamento para segurança de IA,
-              cloud e dados.
+              Analista de Sistemas no Brasil com base sólida em redes corporativas,
+              segurança Zero-Trust e desenvolvimento. Engenharia aplicada a ambientes
+              críticos, cloud, dados e segurança de IA.
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export function Footer() {
 
         <div className="border-t border-[#4F4539]/70 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#9B8F7F] font-mono">
           <p>© {currentYear} {PROFILE.name} ({PROFILE.handle}).</p>
-          <p>Next.js · Three.js WebGL · Google AI Studio · Stitch Option A</p>
+          <p>Next.js · Three.js WebGL · Gemini AI</p>
         </div>
       </div>
     </footer>

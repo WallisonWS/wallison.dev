@@ -17,9 +17,9 @@ export interface PortfolioProject {
 export const PROFILE = {
   name: "Wallison Araujo",
   handle: "@WallisonWS",
-  role: "Analista de Sistemas · Infraestrutura & Segurança",
+  role: "Analista de Sistemas · Infraestrutura Zero-Trust & Segurança de IA",
   shortBio:
-    "Analista de Sistemas na área de medicina diagnóstica no Brasil, formado em ADS e cursando pós-graduação em Engenharia de Software. Vim da linha de frente de redes e infraestrutura e, no tempo livre, faço ferramentas open-source gratuitas que rodam direto no navegador, sem rastreamento.",
+    "Analista de Sistemas em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino experiência prática na linha de frente de redes e servidores corporativos com engenharia de software focada em segurança por padrão, cloud e conformidade com a LGPD.",
   location: "Brasil",
   email: "wallisonoficial85@gmail.com",
   github: "https://github.com/WallisonWS",
@@ -29,26 +29,30 @@ export const PROFILE = {
   portfolioUrl: "https://wallison-dev.vercel.app/",
 } as const
 
-export const IMPACT_METRICS = [
+export const IMPACT_PILLARS = [
   {
-    value: "24+",
-    label: "Projetos no GitHub",
-    detail: "Ferramentas de segurança para IA, Cloud IAM, redes e dados",
+    eyebrow: "Operação Crítica",
+    title: "Medicina Diagnóstica",
+    detail: "Sistemas clínicos, SQL e integridade LGPD",
+    accent: "brass",
   },
   {
-    value: "22",
-    label: "Apps rodando no navegador",
-    detail: "Gratuitos, em PT-BR, inglês e espanhol, sem precisar instalar",
+    eyebrow: "Infraestrutura & Redes",
+    title: "Redes & Zero-Trust",
+    detail: "FortiGate, pfSense, Aruba, AD e Linux",
+    accent: "light",
   },
   {
-    value: "0",
-    label: "Coleta de dados",
-    detail: "Tudo roda localmente no seu computador, respeitando a LGPD",
+    eyebrow: "Cloud & IA Aplicada",
+    title: "GCP, Azure & LLM Sec",
+    detail: "IAM multi-cloud, OWASP LLM e SRE",
+    accent: "light",
   },
   {
-    value: "Infra → Dev",
-    label: "Visão de ponta a ponta",
-    detail: "Da configuração de FortiGate e VLANs até Python, Go, Cloud e IA",
+    eyebrow: "Visão Ponta a Ponta",
+    title: "Infra → Software",
+    detail: "Da rede corporativa ao código em produção",
+    accent: "sky",
   },
 ] as const
 
@@ -142,8 +146,8 @@ export const ALL_PROJECTS: PortfolioProject[] = [
     title: "AI Code Sec Scanner",
     category: "ai-security",
     summary:
-      "Scanner SAST multi-arquivo sem dependências (22 regras CWE) para Python, JS/TS e Go com exportação em PR Markdown e SARIF v2.1.0.",
-    tags: ["SAST", "22 Regras CWE", "SARIF v2.1.0"],
+      "Scanner SAST multi-arquivo sem dependências baseado em regras CWE para Python, JS/TS e Go, com exportação em PR Markdown e SARIF v2.1.0.",
+    tags: ["SAST", "Regras CWE", "SARIF v2.1.0"],
     demoUrl: "https://wallisonws.github.io/ai-code-sec-scanner/",
     repoUrl: "https://github.com/WallisonWS/ai-code-sec-scanner",
   },
@@ -200,8 +204,8 @@ export const ALL_PROJECTS: PortfolioProject[] = [
     title: "DevSecOps Toolkit",
     category: "cloud-infra",
     summary:
-      "Suíte 18-em-1 local-first: Firewall Transpiler (FortiGate/pfSense/MikroTik/Aruba/AWS), CIDR/VLSM, CVSS 3.1, SOC Log Scanner, JWT, Docker Hardening e Kit Brasil PIX.",
-    tags: ["FortiGate / pfSense", "CIDR / VLSM", "18-em-1"],
+      "Suíte DevSecOps local-first: Firewall Transpiler (FortiGate/pfSense/MikroTik/Aruba/AWS), CIDR/VLSM, CVSS 3.1, SOC Log Scanner, JWT, Docker Hardening e Kit Brasil PIX.",
+    tags: ["FortiGate / pfSense", "CIDR / VLSM", "DevSecOps"],
     demoUrl: "https://wallisonws.github.io/devsecops-toolkit/",
     repoUrl: "https://github.com/WallisonWS/devsecops-toolkit",
   },
@@ -370,25 +374,25 @@ export const EXPERIENCE = [
   {
     period: "Atual",
     role: "Analista de Sistemas",
-    sector: "Medicina Diagnóstica · Brasil",
+    sector: "Medicina Diagnóstica · Produção Crítica",
     description:
-      "Trabalho no dia a dia analisando, sustentando e integrando sistemas na área de medicina diagnóstica. O foco é manter o ambiente estável, os dados consistentes e tudo alinhado às regras de privacidade (LGPD).",
+      "Análise, sustentação e integração de sistemas clínicos em operação crítica. Atuação focada em estabilidade do ambiente, consistência de dados SQL, continuidade de negócio e conformidade rigorosa com a LGPD.",
     highlights: ["Sistemas Clínicos", "SQL & Dados", "LGPD", "Integrações"],
   },
   {
-    period: "Base prática",
-    role: "Infraestrutura de TI, Redes & Segurança",
-    sector: "Operação de Redes & Servidores",
+    period: "Base Operacional",
+    role: "Infraestrutura, Redes & Segurança",
+    sector: "Operação Corporativa & Zero-Trust",
     description:
-      "Passei anos na linha de frente cuidando de rede corporativa e servidores: firewalls FortiGate e pfSense, switches Aruba, segmentação em VLANs, Active Directory, Wi-Fi UniFi, virtualização XCP-ng, Linux/FreeBSD, VoIP Asterisk e scripts em Python/PowerShell documentados no Obsidian.",
+      "Vivência prática na linha de frente sustentando redes e servidores corporativos: firewalls FortiGate e pfSense, switches Aruba, segmentação em VLANs, Active Directory, Wi-Fi UniFi, virtualização XCP-ng, Linux/FreeBSD, VoIP Asterisk e automação em Python e PowerShell.",
     highlights: ["FortiGate & pfSense", "Aruba & VLANs", "Active Directory", "XCP-ng & Linux"],
   },
   {
-    period: "Tempo livre",
-    role: "Projetos Open Source (@WallisonWS)",
-    sector: "24+ Repositórios · 22 Apps no Navegador",
+    period: "Pesquisa & Open Source",
+    role: "Arquitetura & Ferramentas de Segurança",
+    sector: "@WallisonWS · Engenharia Aplicada",
     description:
-      "Pego problemas repetitivos de segurança, cloud, infraestrutura e análise de dados e transformo em utilitários abertos, sem cadastro e sem mandar arquivos para terceiros.",
+      "Criação contínua de ferramentas auditáveis para problemas reais de segurança de IA (OWASP LLM e MCP), auditoria IAM multi-cloud, SRE e análise local de dados — projetadas para rodar sem envio de dados a terceiros.",
     highlights: ["Segurança de IA", "GCP & Azure IAM", "Python / TS / Go", "Three.js"],
   },
 ] as const

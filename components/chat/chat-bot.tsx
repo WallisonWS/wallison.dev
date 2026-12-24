@@ -13,15 +13,15 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Oi! Sou o assistente do portfólio do Wallison Araujo (@WallisonWS), integrado ao Google AI Studio (Gemini). Posso responder sobre a experiência dele em Análise de Sistemas, redes/infraestrutura, os 24+ projetos open-source ou contato. O que você quer saber?",
+      "Olá! Sou o assistente do portfólio de Wallison Araujo (@WallisonWS), integrado ao Google AI Studio (Gemini). Posso resumir a experiência dele em Análise de Sistemas, infraestrutura Zero-Trust, Cloud, Segurança de IA e projetos técnicos. O que você gostaria de consultar?",
   },
 ]
 
 const QUICK_PROMPTS = [
-  "Qual a trajetória do Wallison?",
-  "Quais são os projetos de Segurança de IA?",
-  "Qual a stack de Cloud e Redes?",
-  "Como entrar em contato?",
+  "Qual o diferencial técnico dele?",
+  "Experiência em Infra e Sistemas",
+  "Projetos de Segurança de IA e Cloud",
+  "Como falar com ele?",
 ]
 
 export default function ChatBot() {

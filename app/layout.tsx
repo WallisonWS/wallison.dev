@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://wallison-dev.vercel.app"),
   title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
   description:
-    "Portfólio de Wallison Araujo: Analista de Sistemas em medicina diagnóstica, raízes em infraestrutura de redes Zero-Trust e 24+ projetos open-source em Segurança de IA, Cloud IAM, SRE e Dados.",
+    "Wallison Araujo (@WallisonWS): Analista de Sistemas em medicina diagnóstica com base prática em infraestrutura Zero-Trust, Cloud (GCP/Azure), Segurança de IA e engenharia de software.",
   keywords: [
     "Wallison Araujo",
     "WallisonWS",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
     description:
-      "Portfólio interativo em Three.js com 24+ ferramentas open-source rodando direto no navegador, sem telemetria.",
+      "Analista de Sistemas, Infraestrutura Zero-Trust, Cloud e Segurança de IA. Arquiteturas em produção, stack técnica e Hub 3D em Three.js.",
     url: "https://wallison-dev.vercel.app/",
     siteName: "Wallison.dev",
     locale: "pt_BR",

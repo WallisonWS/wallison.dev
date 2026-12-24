@@ -46,11 +46,11 @@ export default function CyberHologram() {
   const [matrixActive, setMatrixActive] = useState(false)
 
   const [cliLines, setCliLines] = useState<string[]>([
-    "$ wallison-cli --status --lgpd",
-    "> 24 repositórios open-source ativos",
-    "> 22 aplicações 100% client-side (zero telemetria)",
-    "> Stack: FortiGate · Aruba · XCP-ng · Python · TS · Go",
-    "> Headroom Shield v1.1.0: -60–95% tokens em JSON/RAG",
+    "$ wallison-cli --profile --production",
+    "> Cargo: Analista de Sistemas · Medicina Diagnóstica (BR)",
+    "> Infra: FortiGate · pfSense · Aruba · AD · XCP-ng · Linux",
+    "> Engenharia: Python · TypeScript · Go · GCP · Azure · OWASP LLM",
+    "> Foco: Sistemas críticos, LGPD e arquitetura local-first",
     "Digite 'help', 'projects', 'stack', 'ai' ou 'matrix'.",
   ])
 

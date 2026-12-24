@@ -68,14 +68,18 @@ export default function ContactForm() {
       {/* Left 5-Column Direct Contact Channels */}
       <div className="lg:col-span-5 flex flex-col gap-4">
         <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
-          Contato Direto
+          Oportunidades &amp; Contato
         </span>
         <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
-          Entre em Contato
+          Vamos conversar
         </h2>
         <p className="text-[15px] text-[#D3C4B4] leading-relaxed">
-          Aberto a conversas com recrutadores, gerentes de engenharia, pares de segurança e usuários das ferramentas open-source.
+          Disponível para conversas com recrutadores, gerentes de engenharia e lideranças técnicas sobre desafios em Sistemas, Infraestrutura/Cloud, DevSecOps e Segurança de IA.
         </p>
+        <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-[2px] bg-[#1A1C20] border border-[#4F4539] font-mono text-[11px] text-[#EFBE74] uppercase tracking-wider">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#EFBE74]" />
+          Aberto a oportunidades e projetos técnicos
+        </div>
 
         <div className="flex flex-col gap-3 pt-3 font-mono text-xs">
           <div className="flex items-center justify-between gap-2 bg-[#1E2024] border border-[#4F4539] rounded-[4px] px-4 py-3">

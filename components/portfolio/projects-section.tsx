@@ -45,10 +45,10 @@ const FEATURED_META: Record<string, { span: string; domain: string; subtitle: st
 }
 
 const CATEGORY_TABS: Array<{ id: "all" | ProjectCategory; label: string }> = [
-  { id: "all", label: "Todos (24)" },
-  { id: "ai-security", label: "Segurança de IA (8)" },
-  { id: "cloud-infra", label: "Cloud & Zero-Trust (9)" },
-  { id: "data-dev", label: "Dados & Dev (7)" },
+  { id: "all", label: "Todos" },
+  { id: "ai-security", label: "Segurança de IA" },
+  { id: "cloud-infra", label: "Cloud & Zero-Trust" },
+  { id: "data-dev", label: "Dados & Engenharia" },
 ]
 
 export default function ProjectsSection() {
@@ -75,17 +75,17 @@ export default function ProjectsSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="flex flex-col gap-2">
               <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
-                Projetos em Destaque
+                Arquitetura &amp; Entregas em Destaque
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
-                O que eu tenho construído
+                Soluções para problemas reais de produção
               </h2>
             </div>
             <a
               href="#diretorio"
               className="font-mono text-xs text-[#EFBE74] hover:underline shrink-0"
             >
-              Ver catálogo completo (24) ↓
+              Ver diretório técnico ↓
             </a>
           </div>
 
@@ -186,10 +186,10 @@ export default function ProjectsSection() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
                 <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em] block mb-2">
-                  Catálogo Open-Source
+                  Laboratório &amp; Código Aberto
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
-                  {`Diretório Completo (${ALL_PROJECTS.length} Ferramentas & Repositórios)`}
+                  Diretório Técnico &amp; Ferramentas
                 </h2>
               </div>
 
