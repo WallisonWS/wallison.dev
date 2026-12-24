@@ -76,7 +76,7 @@ export const Navbar = () => {
             href="/"
             className="inline-flex items-center gap-2.5 text-sm font-semibold text-white tracking-tight"
           >
-            <span className="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.85)]" />
+            <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.65)]" />
             <span>Wallison.dev</span>
             <span className="hidden sm:inline font-mono text-xs text-zinc-500 font-normal">
               {PROFILE.handle}
@@ -118,7 +118,7 @@ export const Navbar = () => {
               href={PROFILE.hub3d}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-mono text-sky-300 transition-colors"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-xs font-mono text-zinc-200 hover:text-white transition-colors"
             >
               Hub 3D
               <ArrowUpRight className="w-3.5 h-3.5" />

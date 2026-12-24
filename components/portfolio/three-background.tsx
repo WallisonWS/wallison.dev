@@ -3,12 +3,36 @@
 import { useEffect, useRef } from "react"
 import * as THREE from "three"
 
+function createSoftBokehTexture(): THREE.CanvasTexture {
+  const size = 64
+  const c = document.createElement("canvas")
+  c.width = size
+  c.height = size
+  const ctx = c.getContext("2d")
+  if (ctx) {
+    const grad = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2
+    )
+    grad.addColorStop(0, "rgba(255, 255, 255, 1)")
+    grad.addColorStop(0.35, "rgba(235, 240, 248, 0.6)")
+    grad.addColorStop(0.7, "rgba(180, 195, 215, 0.14)")
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)")
+    ctx.fillStyle = grad
+    ctx.fillRect(0, 0, size, size)
+  }
+  const tex = new THREE.CanvasTexture(c)
+  tex.needsUpdate = true
+  return tex
+}
+
 /**
- * Full-viewport mouse-reactive Three.js WebGL spatial background.
- * Features:
- * - Mouse-attracted 3D particle constellation with dynamic energy lines near cursor
- * - Real-time mouse-tracking PointLight illuminating background architectural geometry
- * - Scroll-coupled Z-depth parallax with smooth spring damping
+ * Full-viewport mouse-reactive Three.js atmospheric depth field.
+ * Uses soft optical bokeh dust motes, warm/cool specular cursor light, and delicate silver filaments.
  */
 export default function ThreeBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -37,71 +61,35 @@ export default function ThreeBackground() {
     renderer.setSize(window.innerWidth, window.innerHeight)
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x06070b, 0.045)
+    scene.fog = new THREE.FogExp2(0x06070a, 0.04)
 
     const camera = new THREE.PerspectiveCamera(
-      52,
+      50,
       window.innerWidth / window.innerHeight,
       0.1,
       100
     )
-    camera.position.set(0, 0, 12)
+    camera.position.set(0, 0, 11.5)
 
-    // Lighting with mouse-following specular point light
-    scene.add(new THREE.AmbientLight(0x94a3b8, 0.35))
-
-    const cursorLight = new THREE.PointLight(0x38bdf8, 5.5, 22, 1.5)
-    cursorLight.position.set(0, 0, 5)
-    scene.add(cursorLight)
-
-    const accentLight = new THREE.PointLight(0x818cf8, 3.0, 26, 1.6)
-    accentLight.position.set(-7, 4, 2)
-    scene.add(accentLight)
-
-    // Subtle deep-background architectural wireframe sculptures
-    const ambientGroup = new THREE.Group()
-    scene.add(ambientGroup)
-
-    const floatGeo1 = new THREE.IcosahedronGeometry(2.4, 0)
-    const floatEdges1 = new THREE.EdgesGeometry(floatGeo1)
-    const floatMat1 = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.08,
-    })
-    const floatMesh1 = new THREE.LineSegments(floatEdges1, floatMat1)
-    floatMesh1.position.set(-7.5, 3.2, -5.5)
-    ambientGroup.add(floatMesh1)
-
-    const floatGeo2 = new THREE.OctahedronGeometry(2.0, 0)
-    const floatEdges2 = new THREE.EdgesGeometry(floatGeo2)
-    const floatMat2 = new THREE.LineBasicMaterial({
-      color: 0xa78bfa,
-      transparent: true,
-      opacity: 0.08,
-    })
-    const floatMesh2 = new THREE.LineSegments(floatEdges2, floatMat2)
-    floatMesh2.position.set(8.2, -3.6, -6.2)
-    ambientGroup.add(floatMesh2)
-
-    // Interactive particle starfield
-    const PARTICLE_COUNT = window.innerWidth < 768 ? 160 : 300
+    // Cinema optical bokeh dust particles
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 140 : 280
     const basePositions = new Float32Array(PARTICLE_COUNT * 3)
     const positions = new Float32Array(PARTICLE_COUNT * 3)
     const colors = new Float32Array(PARTICLE_COUNT * 3)
     const speeds = new Float32Array(PARTICLE_COUNT)
 
+    // Restrained cinema palette: warm tungsten gold, soft silver, cool slate-ice
     const palette = [
-      new THREE.Color(0x38bdf8), // sky
-      new THREE.Color(0x818cf8), // indigo
-      new THREE.Color(0x34d399), // emerald
-      new THREE.Color(0xe2e8f0), // slate-200
+      new THREE.Color(0xf5e6d3), // warm tungsten dust
+      new THREE.Color(0xe2e8f0), // silver white
+      new THREE.Color(0x94a3b8), // cool architectural slate
+      new THREE.Color(0xbae6fd), // subtle sky highlight
     ]
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const x = (Math.random() - 0.5) * 26
       const y = (Math.random() - 0.5) * 16
-      const z = (Math.random() - 0.5) * 12 - 2
+      const z = (Math.random() - 0.5) * 11 - 1.5
 
       basePositions[i * 3] = x
       basePositions[i * 3 + 1] = y
@@ -116,18 +104,20 @@ export default function ThreeBackground() {
       colors[i * 3 + 1] = c.g
       colors[i * 3 + 2] = c.b
 
-      speeds[i] = 0.25 + Math.random() * 0.65
+      speeds[i] = 0.2 + Math.random() * 0.55
     }
 
+    const bokehTex = createSoftBokehTexture()
     const particlesGeo = new THREE.BufferGeometry()
     particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3))
     particlesGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3))
 
     const particlesMat = new THREE.PointsMaterial({
-      size: 0.075,
+      size: 0.24,
+      map: bokehTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.55,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -135,44 +125,29 @@ export default function ThreeBackground() {
     const particleField = new THREE.Points(particlesGeo, particlesMat)
     scene.add(particleField)
 
-    // Dynamic magnetic connection lines radiating from mouse cursor to nearby 3D particles
-    const MAX_LINKS = 42
+    // Delicate silver-warm filaments connecting nearby particles to the mouse cursor
+    const MAX_LINKS = 36
     const linkPositions = new Float32Array(MAX_LINKS * 2 * 3)
     const linkGeo = new THREE.BufferGeometry()
     linkGeo.setAttribute("position", new THREE.BufferAttribute(linkPositions, 3))
     linkGeo.setDrawRange(0, 0)
 
     const linkMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xd6d3d1,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
     const cursorLinks = new THREE.LineSegments(linkGeo, linkMat)
     scene.add(cursorLinks)
 
-    // Subtle 3D cursor halo mesh in world space
-    const haloGeo = new THREE.RingGeometry(0.14, 0.2, 32)
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.22,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-    const cursorHalo = new THREE.Mesh(haloGeo, haloMat)
-    cursorHalo.position.set(0, 0, 2.5)
-    scene.add(cursorHalo)
-
-    // Mouse & scroll state
     const targetMouse = { x: 0, y: 0 }
     const smoothMouse = { x: 0, y: 0 }
-    const cursorWorld = new THREE.Vector3(0, 0, 2.5)
+    const cursorWorld = new THREE.Vector3(0, 0, 2.2)
     const raycaster = new THREE.Raycaster()
     const pointerNDC = new THREE.Vector2(0, 0)
-    const cursorPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.5)
+    const cursorPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.2)
     let scrollProgress = 0
     let pointerActive = false
 
@@ -206,67 +181,43 @@ export default function ThreeBackground() {
     const animate = () => {
       const t = clock.getElapsedTime()
 
-      smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.065
-      smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.065
+      smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.055
+      smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.055
 
-      // Smooth camera parallax reacting to mouse + scroll
-      camera.position.x += (smoothMouse.x * 0.9 - camera.position.x) * 0.04
+      camera.position.x += (smoothMouse.x * 0.75 - camera.position.x) * 0.04
       camera.position.y +=
-        (smoothMouse.y * 0.55 - scrollProgress * 2.2 - camera.position.y) * 0.04
-      camera.lookAt(0, -scrollProgress * 1.4, -2)
+        (smoothMouse.y * 0.45 - scrollProgress * 1.8 - camera.position.y) * 0.04
+      camera.lookAt(0, -scrollProgress * 1.2, -2)
 
-      // Unproject smooth mouse onto z=2.5 plane for 3D light + magnetic particles
       pointerNDC.set(smoothMouse.x, smoothMouse.y)
       raycaster.setFromCamera(pointerNDC, camera)
       raycaster.ray.intersectPlane(cursorPlane, cursorWorld)
 
-      cursorLight.position.lerp(
-        new THREE.Vector3(cursorWorld.x, cursorWorld.y, 4.5),
-        0.12
-      )
-      cursorHalo.position.lerp(cursorWorld, 0.14)
-      cursorHalo.rotation.z = t * 0.6
-      haloMat.opacity = pointerActive ? 0.2 : 0.0
-
-      // Gentle drift of architectural background wireframes
-      floatMesh1.rotation.x = t * 0.07 + smoothMouse.y * 0.25
-      floatMesh1.rotation.y = t * 0.1 + smoothMouse.x * 0.25
-      floatMesh2.rotation.x = -t * 0.08 + smoothMouse.y * 0.2
-      floatMesh2.rotation.y = -t * 0.06 + smoothMouse.x * 0.2
-
-      // Update particle magnetic reaction + dynamic cursor links
       const posAttr = particlesGeo.getAttribute("position") as THREE.BufferAttribute
       const posArr = posAttr.array as Float32Array
       let linkCount = 0
 
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const i3 = i * 3
-        const bx = basePositions[i3]
-        const by = basePositions[i3 + 1]
-        const bz = basePositions[i3 + 2]
+        let px = basePositions[i3] + Math.sin(t * 0.28 * speeds[i] + i) * 0.26
+        let py = basePositions[i3 + 1] + Math.cos(t * 0.24 * speeds[i] + i * 0.7) * 0.26
+        let pz = basePositions[i3 + 2]
 
-        // Organic floating wave
-        let px = bx + Math.sin(t * 0.35 * speeds[i] + i) * 0.22
-        let py = by + Math.cos(t * 0.3 * speeds[i] + i * 0.7) * 0.22
-        let pz = bz
-
-        // Mouse gravitational attraction + subtle lift
         if (pointerActive) {
           const dx = cursorWorld.x - px
           const dy = cursorWorld.y - py
           const distSq = dx * dx + dy * dy
-          const radiusSq = 18.0
-          if (distSq < radiusSq && distSq > 0.01) {
-            const influence = (1 - distSq / radiusSq) * 0.65
-            px += dx * influence * 0.32
-            py += dy * influence * 0.32
-            pz += influence * 1.1
+          if (distSq < 18.0 && distSq > 0.02) {
+            const influence = (1 - distSq / 18.0) * 0.65
+            px += dx * influence * 0.28
+            py += dy * influence * 0.28
+            pz += influence * 1.0
 
-            if (linkCount < MAX_LINKS && distSq < 11.5) {
+            if (linkCount < MAX_LINKS && distSq < 10.5) {
               const lIdx = linkCount * 6
               linkPositions[lIdx] = cursorWorld.x
               linkPositions[lIdx + 1] = cursorWorld.y
-              linkPositions[lIdx + 2] = cursorWorld.z - 0.5
+              linkPositions[lIdx + 2] = cursorWorld.z - 0.6
               linkPositions[lIdx + 3] = px
               linkPositions[lIdx + 4] = py
               linkPositions[lIdx + 5] = pz
@@ -275,9 +226,9 @@ export default function ThreeBackground() {
           }
         }
 
-        posArr[i3] += (px - posArr[i3]) * 0.1
-        posArr[i3 + 1] += (py - posArr[i3 + 1]) * 0.1
-        posArr[i3 + 2] += (pz - posArr[i3 + 2]) * 0.1
+        posArr[i3] += (px - posArr[i3]) * 0.085
+        posArr[i3 + 1] += (py - posArr[i3 + 1]) * 0.085
+        posArr[i3 + 2] += (pz - posArr[i3 + 2]) * 0.085
       }
 
       posAttr.needsUpdate = true
@@ -298,18 +249,11 @@ export default function ThreeBackground() {
       window.removeEventListener("pointermove", handlePointerMove)
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("resize", handleResize)
-      floatGeo1.dispose()
-      floatEdges1.dispose()
-      floatMat1.dispose()
-      floatGeo2.dispose()
-      floatEdges2.dispose()
-      floatMat2.dispose()
+      bokehTex.dispose()
       particlesGeo.dispose()
       particlesMat.dispose()
       linkGeo.dispose()
       linkMat.dispose()
-      haloGeo.dispose()
-      haloMat.dispose()
       renderer.dispose()
     }
   }, [])
@@ -319,25 +263,14 @@ export default function ThreeBackground() {
       className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
       aria-hidden="true"
     >
-      {/* Subtle architectural grid & ambient glow behind WebGL */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.09) 0%, transparent 48%), radial-gradient(circle at 18% 76%, rgba(129, 140, 248, 0.08) 0%, transparent 45%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          maskImage: "radial-gradient(circle at center, black 35%, transparent 92%)",
-          WebkitMaskImage: "radial-gradient(circle at center, black 35%, transparent 92%)",
-        }}
-      />
       <canvas ref={canvasRef} className="w-full h-full block" />
+      {/* Subtle 35mm cinema film grain */}
+      <div
+        className="absolute inset-0 opacity-[0.03] mix-blend-overlay"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
+      />
     </div>
   )
 }

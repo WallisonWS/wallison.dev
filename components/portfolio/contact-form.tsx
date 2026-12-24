@@ -260,7 +260,7 @@ export default function ContactForm() {
 
             <Button
               type="submit"
-              className="w-full py-5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20"
+              className="w-full py-5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition-colors"
             >
               <Send className="w-4 h-4 mr-2" />
               Enviar Mensagem

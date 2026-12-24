@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/headroom-shield.jpg",
+        url: "/images/workspace-editorial.jpg",
         width: 1280,
         height: 720,
-        alt: "Wallison Araujo — Portfólio 3D Interativo",
+        alt: "Wallison Araujo — Portfólio",
       },
     ],
   },
