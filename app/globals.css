@@ -95,19 +95,15 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
-    background-image: radial-gradient(circle at 50% 0%, hsl(var(--primary-950) / 0.3) 0%, transparent 70%),
-      radial-gradient(circle at 0% 80%, hsl(var(--accent-950) / 0.2) 0%, transparent 50%);
-    background-attachment: fixed;
+    @apply font-sans;
+    background-color: #111317;
+    color: #E2E2E8;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-display font-bold tracking-tight;
+  h3 {
+    @apply font-display tracking-tight;
   }
 
   /* Custom scrollbar */

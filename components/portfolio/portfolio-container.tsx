@@ -1,16 +1,8 @@
 "use client"
 
-import { memo, useCallback, useEffect, useState } from "react"
+import { memo, useCallback } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowDown,
-  ArrowUpRight,
-  Heart,
-  Layers,
-} from "lucide-react"
+import { Box } from "lucide-react"
 import HeroThreeCore from "@/components/portfolio/hero-three-core"
 import BioSection from "@/components/portfolio/bio-section"
 import ProjectsSection from "@/components/portfolio/projects-section"
@@ -26,44 +18,18 @@ const MemoizedSkillsGrid = memo(SkillsGrid)
 const MemoizedContactForm = memo(ContactForm)
 const MemoizedChatBot = memo(ChatBot)
 
-const HERO_STRIP = [
-  { label: "ATUAÇÃO ATUAL", value: "Analista de Sistemas · Medicina Diagnóstica" },
-  { label: "BASE OPERACIONAL", value: "FortiGate · pfSense · Aruba · Linux · XCP-ng" },
-  { label: "CÓDIGO ABERTO", value: "24+ Repositórios · 22 Apps no Navegador" },
-  { label: "PRIVACIDADE", value: "Local-First · Zero Telemetria · LGPD" },
-]
-
 export default function PortfolioContainer() {
-  const [brTime, setBrTime] = useState("")
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
   const bgX = useSpring(rawX, { stiffness: 45, damping: 24 })
   const bgY = useSpring(rawY, { stiffness: 45, damping: 24 })
 
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const now = new Intl.DateTimeFormat("pt-BR", {
-          timeZone: "America/Sao_Paulo",
-          hour: "2-digit",
-          minute: "2-digit",
-        }).format(new Date())
-        setBrTime(`${now} BRT`)
-      } catch {
-        setBrTime("Brasil")
-      }
-    }
-    updateClock()
-    const id = setInterval(updateClock, 30000)
-    return () => clearInterval(id)
-  }, [])
-
   const handleHeroMouseMove = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
       const nx = e.clientX / window.innerWidth - 0.5
       const ny = e.clientY / window.innerHeight - 0.5
-      rawX.set(-nx * 24)
-      rawY.set(-ny * 16)
+      rawX.set(-nx * 20)
+      rawY.set(-ny * 14)
     },
     [rawX, rawY]
   )
@@ -72,7 +38,7 @@ export default function PortfolioContainer() {
     const el = document.getElementById(id)
     if (el) {
       window.scrollTo({
-        top: el.offsetTop - 76,
+        top: el.offsetTop - 68,
         behavior: "smooth",
       })
     }
@@ -80,80 +46,55 @@ export default function PortfolioContainer() {
 
   return (
     <div className="relative">
-      {/* Full-Bleed Cinema Hero Section */}
+      {/* Option A — Full-Bleed Atmospheric Brutalist Cinema Hero */}
       <section
         id="home"
         onMouseMove={handleHeroMouseMove}
-        className="min-h-screen flex flex-col justify-between relative pt-24 pb-8 px-4 sm:px-6 overflow-hidden border-b border-white/[0.07]"
+        className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between border-b border-[#4F4539] overflow-hidden"
       >
-        {/* Full-Bleed Mouse-Parallax Architectural Cinema Backdrop (Nano Banana) */}
+        {/* Full-bleed mouse-parallax Nano Banana brutalist architecture photo */}
         <div className="absolute inset-0 -z-20 overflow-hidden pointer-events-none">
-          <motion.div
-            style={{ x: bgX, y: bgY }}
-            className="absolute -inset-8"
-          >
+          <motion.div style={{ x: bgX, y: bgY }} className="absolute -inset-6">
             <img
               src="/images/hero-cinema-backdrop.jpg"
               alt=""
               aria-hidden="true"
-              className="w-full h-full object-cover object-center opacity-[0.42] brightness-[0.85] contrast-[1.08] scale-[1.04]"
+              className="w-full h-full object-cover object-center opacity-[0.46] brightness-[0.88] contrast-[1.06] scale-[1.04]"
             />
           </motion.div>
-          {/* Editorial Cinema Scrim for crisp white typography readability */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(105deg, rgba(6,7,11,0.92) 0%, rgba(6,7,11,0.68) 48%, rgba(6,7,11,0.52) 100%)",
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#06070b] via-[#06070b]/80 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#06070b]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#111317] via-[#111317]/85 to-[#111317]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-transparent to-[#111317]/40" />
         </div>
 
-        {/* Main Asymmetric Wide Editorial Grid */}
-        <div className="max-w-7xl mx-auto w-full flex-1 flex items-center py-8 sm:py-12 z-10">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-            {/* Left Column: Sculptural Editorial Typography */}
+        {/* Main Asymmetric 12-Column Editorial Hero Grid */}
+        <div className="relative z-10 max-w-[1344px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-12 flex-1 flex items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Editorial Column (7 cols) */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65 }}
-              className="lg:col-span-7 space-y-7"
+              transition={{ duration: 0.4 }}
+              className="lg:col-span-7 flex flex-col gap-6"
             >
-              {/* Editorial Index Line */}
-              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-950/80 border border-white/15 text-zinc-200 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {PROFILE.handle}
-                </span>
-                <span className="text-zinc-600">/</span>
-                <span>Brasil{brTime ? ` · ${brTime}` : ""}</span>
-                <span className="hidden sm:inline text-zinc-600">/</span>
-                <span className="hidden sm:inline text-zinc-300">Sistemas &amp; Segurança</span>
-              </div>
+              <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
+                Medicina Diagnóstica · Infraestrutura · Open Source
+              </span>
 
-              <div className="space-y-4">
-                <h1 className="text-5xl sm:text-6xl xl:text-[74px] font-bold tracking-[-0.035em] leading-[1.01] text-white">
-                  {PROFILE.name}
-                </h1>
-                <p className="text-xl sm:text-2xl xl:text-[26px] font-normal text-zinc-300 tracking-tight leading-snug max-w-2xl">
-                  Analista de Sistemas na área de saúde, com raízes em infraestrutura de redes e projetos open-source focados em segurança de IA, cloud e dados.
-                </p>
-              </div>
+              <h1 className="font-display text-5xl sm:text-6xl xl:text-[64px] font-normal text-[#E2E2E8] leading-[1.06] tracking-[-0.025em] text-balance">
+                {PROFILE.name}
+              </h1>
 
-              <p className="text-sm sm:text-[15px] text-zinc-400 max-w-xl leading-relaxed">
-                Formado em ADS e cursando pós-graduação em Engenharia de Software. No tempo livre, crio ferramentas gratuitas que rodam direto no navegador, sem cadastro e sem coleta de dados.
+              <p className="text-base sm:text-[17px] text-[#D3C4B4] max-w-2xl leading-[1.65]">
+                Analista de Sistemas na área de medicina diagnóstica no Brasil, formado em ADS e cursando pós-graduação em Engenharia de Software. Vim da linha de frente de redes e infraestrutura (FortiGate, pfSense, switches Aruba, VLANs, Active Directory, XCP-ng, Linux) e, no tempo livre, faço ferramentas open-source gratuitas que rodam direto no navegador, sem rastreamento.
               </p>
 
-              {/* Primary Action Row */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* Primary & Secondary Architectural Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <button
                   type="button"
-                  onClick={() => scrollToSection("projects")}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 font-semibold text-sm transition-all shadow-[0_12px_40px_rgba(255,255,255,0.12)]"
+                  onClick={() => scrollToSection("diretorio")}
+                  className="inline-flex items-center justify-center gap-2 bg-[#EFBE74] text-[#432C00] px-6 py-3 rounded-[4px] font-mono text-xs font-semibold uppercase tracking-[0.08em] hover:bg-[#C89B54] transition-colors duration-150"
                 >
-                  <Layers className="w-4 h-4" />
                   Explorar 24 Projetos
                 </button>
 
@@ -161,57 +102,53 @@ export default function PortfolioContainer() {
                   href={PROFILE.hub3d}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-950/75 hover:bg-zinc-900 border border-white/15 hover:border-white/30 text-zinc-100 font-medium text-sm backdrop-blur-xl transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-[#282A2E] text-[#E2E2E8] border border-[#4F4539] px-6 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
                 >
+                  <Box className="w-4 h-4 text-[#EFBE74]" />
                   Hub 3D em Tela Cheia
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400" />
                 </a>
               </div>
 
-              {/* Clean Social Links */}
-              <div className="flex flex-wrap items-center gap-2 pt-2">
+              {/* Hairline-Separated Mono Social Links */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 border-t border-[#4F4539]/70 font-mono text-xs">
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-950/70 hover:bg-white/[0.08] border border-white/[0.09] text-xs font-mono text-zinc-300 hover:text-white backdrop-blur-md transition-colors"
+                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors duration-150"
                 >
-                  <Github className="w-3.5 h-3.5" />
-                  GitHub
+                  GitHub (@WallisonWS)
                 </a>
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-950/70 hover:bg-white/[0.08] border border-white/[0.09] text-xs font-mono text-zinc-300 hover:text-white backdrop-blur-md transition-colors"
+                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors duration-150"
                 >
-                  <Linkedin className="w-3.5 h-3.5" />
-                  LinkedIn
+                  LinkedIn (osintpaw)
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-950/70 hover:bg-white/[0.08] border border-white/[0.09] text-xs font-mono text-zinc-300 hover:text-white backdrop-blur-md transition-colors"
+                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors duration-150"
                 >
-                  <Mail className="w-3.5 h-3.5" />
-                  E-mail
+                  {PROFILE.email}
                 </a>
                 <a
                   href={PROFILE.sponsors}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-950/70 hover:bg-white/[0.08] border border-white/[0.09] text-xs font-mono text-zinc-300 hover:text-white backdrop-blur-md transition-colors"
+                  className="text-[#EFBE74] hover:underline"
                 >
-                  <Heart className="w-3.5 h-3.5 text-zinc-400" />
-                  Sponsor
+                  GitHub Sponsors
                 </a>
               </div>
             </motion.div>
 
-            {/* Right Column: Physical Studio-Lit Three.js Glass & Titanium Centerpiece */}
+            {/* Right Interactive 3D / CLI Showcase Container (5 cols) */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
               className="lg:col-span-5 w-full"
             >
               <MemoizedHeroThreeCore />
@@ -219,91 +156,67 @@ export default function PortfolioContainer() {
           </div>
         </div>
 
-        {/* Full-Width Architectural Telemetry Strip Anchoring the Hero Bottom */}
-        <div className="max-w-7xl mx-auto w-full z-10 pt-6 border-t border-white/[0.08]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
-            {HERO_STRIP.map((item) => (
-              <div key={item.label} className="space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-zinc-500">
-                  {item.label}
-                </div>
-                <div className="text-xs sm:text-[13px] text-zinc-200 font-medium truncate">
-                  {item.value}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex justify-center mt-5">
-            <button
-              type="button"
-              onClick={() => scrollToSection("about")}
-              aria-label="Rolar para a seção Sobre"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono text-zinc-400 hover:text-white transition-colors"
-            >
-              <span>Rolar para explorar</span>
-              <ArrowDown className="h-3.5 w-3.5" />
-            </button>
+        {/* Option A — Bottom Full-Width Architectural Telemetry Strip */}
+        <div className="relative z-10 w-full bg-[#0C0E12]/95 border-t border-[#4F4539]">
+          <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:pl-12 lg:pr-52 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
+              <span className="font-display text-2xl text-[#EFBE74] tabular-nums">24+</span>
+              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
+                Projetos no GitHub
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
+              <span className="font-display text-2xl text-[#E2E2E8] tabular-nums">22</span>
+              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
+                Apps no navegador
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2 lg:border-r lg:border-[#4F4539] lg:pr-6">
+              <span className="font-display text-2xl text-[#E2E2E8] tabular-nums">0</span>
+              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
+                Coleta de dados (LGPD)
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-display text-2xl text-[#A6C9FA]">Infra → Dev</span>
+              <span className="font-mono text-[11px] text-[#D3C4B4] uppercase tracking-wider text-right">
+                Trajetória
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 01 / About, Editorial Photography Gallery & Trajectory */}
+      {/* Gallery-Style Asymmetric Bento: Sobre Mim */}
       <MemoizedBioSection />
 
-      {/* 02 / Flagship Bento & All 24 Open-Source Projects */}
+      {/* Asymmetric 7/5 & 5/7 Bento Featured Projects + Searchable 24-Project Directory */}
       <MemoizedProjectsSection />
 
-      {/* 03 / Categorized Skills Stack */}
-      <section id="skills" className="py-24 px-4 sm:px-6 relative border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12"
-          >
-            <div>
-              <span className="text-xs font-mono uppercase tracking-[0.16em] text-zinc-500 block mb-3">
-                03 / Stack Técnica
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
-                Competências &amp; Ferramentas
-              </h2>
-            </div>
-            <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
-              O que uso no dia a dia entre análise de sistemas, segurança para IA, cloud, redes corporativas e código aberto.
-            </p>
-          </motion.div>
+      {/* 3-Domain Architectural Skills Section */}
+      <section id="skills" className="border-b border-[#4F4539] relative">
+        <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="mb-10">
+            <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em] block mb-2">
+              Stack Técnico
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
+              Competências &amp; Ferramentas
+            </h2>
+          </div>
 
           <MemoizedSkillsGrid />
         </div>
       </section>
 
-      {/* 04 / Contact Section */}
-      <section id="contact" className="py-24 px-4 sm:px-6 relative border-t border-white/[0.06]">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="mb-12"
-          >
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-zinc-500 block mb-3">
-              04 / Contato
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
-              Entre em Contato
-            </h2>
-          </motion.div>
-
+      {/* Asymmetric 5/7 Contact Section */}
+      <section id="contact" className="relative">
+        <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-24">
           <MemoizedContactForm />
         </div>
       </section>
 
-      {/* Google AI Studio / Gemini Chat Assistant */}
+      {/* Understated Option A Pill Gemini AI Assistant */}
       <MemoizedChatBot />
     </div>
   )

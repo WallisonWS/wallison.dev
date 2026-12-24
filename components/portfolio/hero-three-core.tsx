@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
-import { ExternalLink, Github, Layers, Terminal, RotateCcw } from "lucide-react"
+import { Box, ExternalLink, Github, RotateCcw } from "lucide-react"
 import { FEATURED_PROJECTS, type PortfolioProject } from "@/lib/portfolio-data"
 import CyberHologram from "@/components/portfolio/cyber-hologram"
 
@@ -53,7 +53,7 @@ export default function HeroThreeCore() {
 
     const getSize = () => ({
       w: Math.max(280, container.clientWidth),
-      h: Math.max(300, container.clientHeight),
+      h: Math.max(290, container.clientHeight),
     })
 
     const initial = getSize()
@@ -66,31 +66,30 @@ export default function HeroThreeCore() {
     const camera = new THREE.PerspectiveCamera(38, initial.w / initial.h, 0.1, 100)
     camera.position.set(0, 0.08, 7.1)
 
-    // Physical studio HDR environment reflections (machined titanium & smoked crystal glass)
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
     scene.environment = envTarget.texture
 
-    // Cinema chiaroscuro lighting: warm tungsten key + cool skylight rim + mouse-following specular
-    const warmKey = new THREE.DirectionalLight(0xffedd5, 2.4)
+    // Warm brushed brass tungsten key + cool architectural rim + mouse specular light
+    const warmKey = new THREE.DirectionalLight(0xefbe74, 2.6)
     warmKey.position.set(5.2, 4.8, 5.0)
     scene.add(warmKey)
 
-    const coolRim = new THREE.DirectionalLight(0xbae6fd, 1.8)
+    const coolRim = new THREE.DirectionalLight(0xa6c9fa, 1.65)
     coolRim.position.set(-5.5, -2.5, 3.2)
     scene.add(coolRim)
 
-    const mouseLight = new THREE.PointLight(0xfef3c7, 6.5, 16, 1.5)
+    const mouseLight = new THREE.PointLight(0xefbe74, 6.2, 16, 1.5)
     mouseLight.position.set(1.8, 1.4, 4.2)
     scene.add(mouseLight)
 
     const root = new THREE.Group()
     scene.add(root)
 
-    // Inner machined brushed titanium core
+    // Inner obsidian machined titanium core
     const coreGeo = new THREE.IcosahedronGeometry(1.06, 1)
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x18181b,
+      color: 0x16171c,
       metalness: 0.94,
       roughness: 0.18,
       clearcoat: 1.0,
@@ -100,12 +99,12 @@ export default function HeroThreeCore() {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat)
     root.add(coreMesh)
 
-    // Outer optical smoked-glass refractive shell
-    const glassGeo = new THREE.OctahedronGeometry(1.52, 1)
+    // Smoked optical glass refractive shell
+    const glassGeo = new THREE.OctahedronGeometry(1.5, 1)
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd4d4d8,
+      color: 0xd3c4b4,
       metalness: 0.08,
-      roughness: 0.07,
+      roughness: 0.08,
       transmission: 0.72,
       thickness: 1.4,
       ior: 1.52,
@@ -116,41 +115,41 @@ export default function HeroThreeCore() {
     const glassMesh = new THREE.Mesh(glassGeo, glassMat)
     root.add(glassMesh)
 
-    // Fine chamfered architectural wireframe edges
+    // Warm brushed brass geodesic wireframe cage (#EFBE74)
     const cageGeo = new THREE.IcosahedronGeometry(1.78, 0)
     const cageEdges = new THREE.EdgesGeometry(cageGeo)
     const cageMat = new THREE.LineBasicMaterial({
-      color: 0xe4e4e7,
+      color: 0xefbe74,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.42,
     })
     const cageLines = new THREE.LineSegments(cageEdges, cageMat)
     root.add(cageLines)
 
-    // Precision machined metallic gyroscope rings
+    // Precision machined brushed-brass & bronze gyroscope rings
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0xa1a1aa,
+      color: 0xc89b54,
       metalness: 0.92,
       roughness: 0.22,
     })
-    const ring1Geo = new THREE.TorusGeometry(2.22, 0.022, 16, 128)
+    const ring1Geo = new THREE.TorusGeometry(2.22, 0.02, 16, 128)
     const ring1 = new THREE.Mesh(ring1Geo, ringMat1)
     ring1.rotation.set(1.12, 0.4, 0)
     root.add(ring1)
 
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0x52525b,
-      metalness: 0.88,
-      roughness: 0.26,
+      color: 0x4f4539,
+      metalness: 0.85,
+      roughness: 0.28,
     })
-    const ring2Geo = new THREE.TorusGeometry(2.62, 0.014, 14, 128)
+    const ring2Geo = new THREE.TorusGeometry(2.62, 0.013, 14, 128)
     const ring2 = new THREE.Mesh(ring2Geo, ringMat2)
     ring2.rotation.set(-0.68, 0.85, 0.25)
     root.add(ring2)
 
-    // 4 Tactile Machined Project Nodes on orbit
+    // 4 Interactive Orbiting Project Nodes
     const nodeAngles = [0.35, 1.95, 3.55, 5.1]
-    const nodeColors = ["#e4e4e7", "#93c5fd", "#d6d3d1", "#a7f3d0"]
+    const nodeColors = ["#EFBE74", "#A6C9FA", "#DDC39F", "#E2E2E8"]
     const interactiveNodes: Array<{
       project: PortfolioProject
       group: THREE.Group
@@ -192,11 +191,11 @@ export default function HeroThreeCore() {
       const sphereGeo = new THREE.SphereGeometry(0.145, 28, 28)
       const sphereMat = new THREE.MeshPhysicalMaterial({
         color: tone,
-        metalness: 0.78,
-        roughness: 0.15,
+        metalness: 0.82,
+        roughness: 0.16,
         clearcoat: 1.0,
         emissive: tone,
-        emissiveIntensity: 0.14,
+        emissiveIntensity: 0.18,
       })
       const sphere = new THREE.Mesh(sphereGeo, sphereMat)
       sphere.userData = { projectId: project.id }
@@ -206,7 +205,7 @@ export default function HeroThreeCore() {
         color: tone,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.6,
       })
       const halo = new THREE.Mesh(haloGeo, haloMat)
 
@@ -219,9 +218,9 @@ export default function HeroThreeCore() {
         pos,
       ])
       const lineMat = new THREE.LineBasicMaterial({
-        color: 0xe4e4e7,
+        color: 0xefbe74,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.18,
       })
       const connector = new THREE.Line(lineGeo, lineMat)
       root.add(connector)
@@ -376,7 +375,7 @@ export default function HeroThreeCore() {
         node.halo.lookAt(camera.position)
 
         const mat = node.connector.material as THREE.LineBasicMaterial
-        mat.opacity = isSelected || isHovered ? 0.5 : 0.12
+        mat.opacity = isSelected || isHovered ? 0.55 : 0.16
       })
 
       renderer.render(scene, camera)
@@ -403,79 +402,79 @@ export default function HeroThreeCore() {
   const activeThumb = PROJECT_THUMBS[selectedProject.id]
 
   return (
-    <div className="w-full flex flex-col gap-3">
-      {/* Mode Switcher Bar */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex items-center p-1 rounded-full bg-zinc-950/85 border border-white/10 backdrop-blur-xl">
-          <button
-            type="button"
-            onClick={() => setMode("3d")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
-              mode === "3d"
-                ? "bg-white text-zinc-950 font-semibold"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            Escultura 3D
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("console")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all ${
-              mode === "console"
-                ? "bg-white text-zinc-950 font-semibold"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            Console CLI
-          </button>
+    <div className="bg-[#0C0E12]/95 border border-[#4F4539] rounded-[4px] overflow-hidden flex flex-col">
+      {/* Option A Integrated Architectural Header Bar */}
+      <div className="px-4 py-3 bg-[#1E2024] border-b border-[#4F4539] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Box className="w-4 h-4 text-[#EFBE74] shrink-0" />
+          <span className="font-mono text-[11px] font-medium text-[#E2E2E8] uppercase tracking-wider truncate">
+            Hub Interativo // Three.js &amp; CLI
+          </span>
         </div>
 
-        {mode === "3d" && (
-          <button
-            type="button"
-            onClick={() => resetOrbitRef.current?.()}
-            title="Resetar órbita 3D"
-            className="p-2 rounded-full bg-zinc-950/80 border border-white/10 text-zinc-400 hover:text-white hover:border-white/25 transition-colors backdrop-blur-xl"
-            aria-label="Resetar órbita 3D"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {mode === "3d" && (
+            <button
+              type="button"
+              onClick={() => resetOrbitRef.current?.()}
+              title="Resetar órbita 3D"
+              aria-label="Resetar órbita 3D"
+              className="p-1.5 rounded-[2px] bg-[#0C0E12] border border-[#4F4539] text-[#D3C4B4] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+            </button>
+          )}
+          <div className="inline-flex bg-[#0C0E12] border border-[#4F4539] rounded-[2px] p-0.5">
+            <button
+              type="button"
+              onClick={() => setMode("3d")}
+              className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors duration-150 ${
+                mode === "3d"
+                  ? "bg-[#EFBE74] text-[#432C00]"
+                  : "text-[#D3C4B4] hover:text-[#E2E2E8]"
+              }`}
+            >
+              3D
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("console")}
+              className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors duration-150 ${
+                mode === "console"
+                  ? "bg-[#EFBE74] text-[#432C00]"
+                  : "text-[#D3C4B4] hover:text-[#E2E2E8]"
+              }`}
+            >
+              CLI
+            </button>
+          </div>
+        </div>
       </div>
 
       {mode === "3d" ? (
-        <div className="rounded-2xl bg-zinc-950/80 border border-white/[0.1] backdrop-blur-2xl overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
-          {/* Interactive Physical Glass & Titanium 3D Viewport */}
+        <>
           <div
             ref={containerRef}
-            className="relative w-full h-[310px] sm:h-[340px] select-none"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 44%, rgba(255,244,230,0.06) 0%, rgba(15,17,22,0.2) 55%, transparent 100%)",
-            }}
+            className="relative w-full h-[300px] sm:h-[325px] bg-[#0C0E12] select-none"
           >
             <canvas
               ref={canvasRef}
               className="w-full h-full block touch-none"
-              aria-label="Cena interativa 3D em Three.js com materiais físicos de vidro e titânio"
+              aria-label="Cena interativa 3D em Three.js com materiais físicos de vidro e latão escovado"
             />
 
-            <div className="absolute top-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-zinc-300 bg-zinc-950/75 border border-white/10 px-2.5 py-1 rounded-full backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-200/90" />
-                WebGL · Studio Reflections
+            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between pointer-events-none">
+              <span className="font-mono text-[11px] text-[#D3C4B4]">
+                TOPOLOGIA ZERO-TRUST · 24 NÓS
               </span>
-              <span className="text-[10px] font-mono text-zinc-400 bg-zinc-950/75 border border-white/10 px-2.5 py-1 rounded-full backdrop-blur-md">
-                Arraste · Clique nos nós
+              <span className="font-mono text-[11px] text-[#EFBE74]">
+                WEBGL / MOUSE
               </span>
             </div>
 
             {hoveredTooltip && (
               <div
-                className="absolute pointer-events-none z-20 -translate-x-1/2 -translate-y-full -mt-3 px-2.5 py-1 rounded-lg bg-zinc-950/95 border border-white/20 text-[11px] font-mono text-white shadow-xl whitespace-nowrap"
+                className="absolute pointer-events-none z-20 -translate-x-1/2 -translate-y-full -mt-3 px-2.5 py-1 rounded-[2px] bg-[#0C0E12]/95 border border-[#EFBE74] text-[11px] font-mono text-[#E2E2E8] whitespace-nowrap"
                 style={{ left: hoveredTooltip.x, top: hoveredTooltip.y }}
               >
                 {hoveredTooltip.title}
@@ -483,8 +482,8 @@ export default function HeroThreeCore() {
             )}
           </div>
 
-          {/* Node selector pills */}
-          <div className="px-4 pt-3 pb-2 border-t border-white/[0.08] flex flex-wrap gap-1.5 bg-zinc-950/90">
+          {/* Node selector strip */}
+          <div className="px-4 py-2.5 border-t border-[#4F4539] flex flex-wrap gap-1.5 bg-[#1A1C20]">
             {FEATURED_PROJECTS.map((proj) => {
               const active = proj.id === selectedProject.id
               return (
@@ -492,10 +491,10 @@ export default function HeroThreeCore() {
                   key={proj.id}
                   type="button"
                   onClick={() => setSelectedProject(proj)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-mono transition-all ${
+                  className={`px-2.5 py-1 rounded-[2px] text-[11px] font-mono transition-colors duration-150 ${
                     active
-                      ? "bg-white text-zinc-950 font-semibold"
-                      : "bg-white/[0.04] text-zinc-400 hover:text-zinc-200 border border-white/[0.07]"
+                      ? "bg-[#EFBE74] text-[#432C00] font-semibold"
+                      : "bg-[#0C0E12] text-[#D3C4B4] border border-[#4F4539] hover:border-[#EFBE74]"
                   }`}
                 >
                   {proj.title}
@@ -504,28 +503,28 @@ export default function HeroThreeCore() {
             })}
           </div>
 
-          {/* Editorial Active Project Preview with Real Photograph Thumbnail */}
-          <div className="p-4 bg-zinc-950/95 flex gap-3.5 items-center">
+          {/* Active Node Inspector Bar with Editorial Photo Thumbnail */}
+          <div className="p-4 border-t border-[#4F4539] bg-[#1E2024] flex gap-3.5 items-center">
             {activeThumb && (
-              <div className="hidden sm:block w-24 h-20 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-zinc-900">
+              <div className="hidden sm:block w-24 h-20 rounded-[2px] overflow-hidden border border-[#4F4539] shrink-0 bg-[#0C0E12]">
                 <img
                   src={activeThumb}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover brightness-[0.94] contrast-[1.04]"
+                  className="w-full h-full object-cover"
                 />
               </div>
             )}
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-white truncate">
+                <h3 className="font-display text-base text-[#E2E2E8] truncate">
                   {selectedProject.title}
                 </h3>
-                <span className="text-[10px] font-mono text-zinc-500 shrink-0">
+                <span className="text-[11px] font-mono text-[#EFBE74] shrink-0 tabular-nums">
                   {selectedProject.version || "LIVE"}
                 </span>
               </div>
-              <p className="text-xs text-zinc-400 leading-relaxed mt-1 line-clamp-2">
+              <p className="text-xs text-[#D3C4B4] leading-relaxed mt-1 line-clamp-2">
                 {selectedProject.summary}
               </p>
 
@@ -535,7 +534,7 @@ export default function HeroThreeCore() {
                     href={selectedProject.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#EFBE74] text-[#432C00] hover:bg-[#C89B54] font-mono text-[11px] font-semibold uppercase transition-colors"
                   >
                     Abrir Studio
                     <ExternalLink className="w-3 h-3" />
@@ -545,17 +544,17 @@ export default function HeroThreeCore() {
                   href={selectedProject.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#282A2E] border border-[#4F4539] hover:border-[#EFBE74] text-[#E2E2E8] font-mono text-[11px] transition-colors"
                 >
-                  <Github className="w-3.5 h-3.5" />
+                  <Github className="w-3 h-3" />
                   Código
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </>
       ) : (
-        <div className="rounded-2xl bg-zinc-950/85 border border-white/10 backdrop-blur-2xl p-2 shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+        <div className="bg-[#0C0E12] p-2">
           <CyberHologram />
         </div>
       )}

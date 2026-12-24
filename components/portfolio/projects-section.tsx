@@ -1,17 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { motion } from "framer-motion"
-import {
-  ExternalLink,
-  Github,
-  Search,
-  Shield,
-  Cloud,
-  Database,
-  ArrowUpRight,
-  Layers,
-} from "lucide-react"
+import { ExternalLink, Github, ArrowUpRight, Search } from "lucide-react"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
 import {
   ALL_PROJECTS,
@@ -27,15 +17,38 @@ const FEATURED_IMAGES: Record<string, string> = {
   "sre-osv-sentinel": "/images/sre-osv-sentinel.jpg",
 }
 
-const CATEGORY_TABS: Array<{
-  id: "all" | ProjectCategory
-  label: string
-  icon: typeof Layers
-}> = [
-  { id: "all", label: "Todos (24)", icon: Layers },
-  { id: "ai-security", label: "Segurança de IA (8)", icon: Shield },
-  { id: "cloud-infra", label: "Cloud & Zero-Trust (9)", icon: Cloud },
-  { id: "data-dev", label: "Dados & Dev (7)", icon: Database },
+const FEATURED_META: Record<string, { span: string; domain: string; subtitle: string; height: string }> = {
+  "headroom-shield": {
+    span: "lg:col-span-7",
+    domain: "Segurança de IA",
+    subtitle: "v1.1.0 · MCP + SQLite WAL",
+    height: "h-60 sm:h-64",
+  },
+  "cloud-iam-zero-trust": {
+    span: "lg:col-span-5",
+    domain: "Cloud & Zero-Trust",
+    subtitle: "v1.0.0 · Multi-Cloud",
+    height: "h-60 sm:h-64",
+  },
+  "aegis-llm-guard": {
+    span: "lg:col-span-5",
+    domain: "Segurança de IA",
+    subtitle: "v2.0.0 · Python & JS",
+    height: "h-56 sm:h-60",
+  },
+  "sre-osv-sentinel": {
+    span: "lg:col-span-7",
+    domain: "Cloud, SRE & Dados",
+    subtitle: "v1.0.0 · Google SRE + OSV.dev",
+    height: "h-56 sm:h-60",
+  },
+}
+
+const CATEGORY_TABS: Array<{ id: "all" | ProjectCategory; label: string }> = [
+  { id: "all", label: "Todos (24)" },
+  { id: "ai-security", label: "Segurança de IA (8)" },
+  { id: "cloud-infra", label: "Cloud & Zero-Trust (9)" },
+  { id: "data-dev", label: "Dados & Dev (7)" },
 ]
 
 export default function ProjectsSection() {
@@ -55,251 +68,239 @@ export default function ProjectsSection() {
   }, [activeCategory, query])
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 relative border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto">
-        {/* Editorial Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12"
-        >
-          <div>
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-zinc-500 block mb-3">
-              02 / Código Aberto · Sem Rastreamento
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
-              O que eu tenho construído
-            </h2>
+    <>
+      {/* Asymmetric 7/5 & 5/7 Featured Projects Bento (Option A) */}
+      <section id="projects" className="border-b border-[#4F4539] relative">
+        <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
+                Projetos em Destaque
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
+                O que eu tenho construído
+              </h2>
+            </div>
+            <a
+              href="#diretorio"
+              className="font-mono text-xs text-[#EFBE74] hover:underline shrink-0"
+            >
+              Ver catálogo completo (24) ↓
+            </a>
           </div>
-          <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
-            Ferramentas que nasceram de problemas reais no trabalho e nos estudos — todas gratuitas, abertas no GitHub e rodando direto no navegador.
-          </p>
-        </motion.div>
 
-        {/* 4 Gallery-Grade Editorial Bento Cards (100% Nano Banana Photography) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-          {FEATURED_PROJECTS.map((project, idx) => {
-            const imgSrc = FEATURED_IMAGES[project.id]
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {FEATURED_PROJECTS.map((project) => {
+              const imgSrc = FEATURED_IMAGES[project.id]
+              const meta = FEATURED_META[project.id] || {
+                span: "lg:col-span-6",
+                domain: "Open Source",
+                subtitle: project.version || "LIVE",
+                height: "h-60",
+              }
 
-            return (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-              >
-                <SpotlightCard className="group h-full flex flex-col shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
-                  {/* Editorial Photography Banner */}
-                  <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-zinc-900 border-b border-white/[0.07]">
+              return (
+                <SpotlightCard
+                  key={project.id}
+                  tone="default"
+                  className={`${meta.span} group flex flex-col`}
+                >
+                  <div className={`overflow-hidden border-b border-[#4F4539] bg-[#0C0E12] ${meta.height}`}>
                     {imgSrc && (
                       <img
                         src={imgSrc}
                         alt={project.title}
-                        className="w-full h-full object-cover object-center brightness-[0.91] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center brightness-[0.92] contrast-[1.04] transition-transform duration-500 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/15 to-transparent" />
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-950/80 border border-white/15 backdrop-blur-md text-[11px] font-mono text-zinc-200">
-                        {`0${idx + 1} · ${project.version || "LIVE"}`}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-300 bg-zinc-950/75 border border-white/10 px-2.5 py-1 rounded-full backdrop-blur-md">
-                        {project.name}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-6 sm:p-7 flex flex-col flex-1 relative z-20">
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight mb-2.5">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-sm text-zinc-400 leading-relaxed mb-5 flex-1">
-                      {project.summary}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300"
-                        >
-                          {tag}
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5 relative z-20">
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs text-[#EFBE74] tabular-nums">
+                          {meta.subtitle}
                         </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2.5 pt-4 border-t border-white/[0.07]">
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-semibold transition-colors"
-                        >
-                          Abrir Studio
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium transition-colors"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                        Repositório
-                      </a>
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            )
-          })}
-        </div>
-
-        {/* Full Searchable 24-Project Directory */}
-        <SpotlightCard className="p-6 sm:p-8 shadow-2xl">
-          <div className="relative z-20">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-              <div>
-                <h3 className="text-xl font-semibold text-white">
-                  {`Diretório Completo (${ALL_PROJECTS.length} Ferramentas & Repositórios)`}
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                  Filtre por categoria ou pesquise por tecnologia, protocolo ou caso de uso.
-                </p>
-              </div>
-
-              <div className="relative w-full lg:w-80">
-                <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Buscar SQL, GCP, FortiGate, OWASP, PIX..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-white/10 focus:border-white/35 focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors"
-                />
-              </div>
-            </div>
-
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {CATEGORY_TABS.map((tab) => {
-                const Icon = tab.icon
-                const active = activeCategory === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveCategory(tab.id)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono transition-all ${
-                      active
-                        ? "bg-white text-zinc-950 font-semibold"
-                        : "bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]"
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Project Grid */}
-            {filteredProjects.length === 0 ? (
-              <p className="text-center text-sm text-zinc-500 py-10 font-mono">
-                Nenhum projeto encontrado para &ldquo;{query}&rdquo;.
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredProjects.map((item) => (
-                  <div
-                    key={item.id}
-                    className="group rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.07] hover:border-white/20 p-4 transition-all flex flex-col justify-between gap-3"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <h4 className="text-sm font-semibold text-white">
-                          {item.title}
-                        </h4>
-                        <span className="text-[10px] font-mono text-zinc-500">
-                          {item.demoUrl ? "LIVE" : "REPO"}
+                        <span className="font-mono text-xs text-[#D3C4B4]">
+                          {meta.domain}
                         </span>
                       </div>
-                      <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
-                        {item.summary}
+
+                      <h3 className="font-display text-2xl font-normal text-[#E2E2E8] tracking-tight">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-[15px] text-[#D3C4B4] leading-relaxed">
+                        {project.summary}
                       </p>
                     </div>
 
-                    <div className="space-y-3 pt-2">
-                      <div className="flex flex-wrap gap-1">
-                        {item.tags.slice(0, 3).map((tag) => (
+                    <div className="flex flex-col gap-4 pt-4 border-t border-[#4F4539]/70">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-white/[0.06] text-zinc-400"
+                            className="px-2.5 py-0.5 rounded-[2px] bg-[#0C0E12] border border-[#4F4539] font-mono text-[11px] text-[#D3C4B4]"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
-                        {item.demoUrl && (
+                      <div className="flex items-center gap-3">
+                        {project.demoUrl && (
                           <a
-                            href={item.demoUrl}
+                            href={project.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-200 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#EFBE74] text-[#432C00] hover:bg-[#C89B54] font-mono text-xs font-semibold uppercase tracking-wider transition-colors duration-150"
                           >
-                            Abrir App
-                            <ArrowUpRight className="w-3 h-3" />
+                            Abrir Studio
+                            <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
                         <a
-                          href={item.repoUrl}
+                          href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 hover:text-white transition-colors ml-auto"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#282A2E] border border-[#4F4539] hover:border-[#EFBE74] text-[#E2E2E8] hover:text-[#EFBE74] font-mono text-xs transition-colors duration-150"
                         >
-                          <Github className="w-3 h-3" />
-                          GitHub
+                          <Github className="w-3.5 h-3.5" />
+                          Repositório
                         </a>
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
+                </SpotlightCard>
+              )
+            })}
+          </div>
+        </div>
+      </section>
 
-            {/* Cross-link Banner to Interactive 3D Hub */}
-            <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* Searchable 24-Project Directory (Option A) */}
+      <section id="diretorio" className="border-b border-[#4F4539] relative">
+        <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="flex flex-col gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-white">
-                  Quer navegar pelos projetos em 3D em tela cheia?
-                </p>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  O Hub 3D em Three.js reúne os projetos em órbita interativa, com suporte a PT-BR e inglês.
-                </p>
+                <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em] block mb-2">
+                  Catálogo Open-Source
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
+                  {`Diretório Completo (${ALL_PROJECTS.length} Ferramentas & Repositórios)`}
+                </h2>
               </div>
-              <a
-                href={PROFILE.hub3d}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-semibold shrink-0 transition-all"
-              >
-                Abrir Hub 3D em Three.js
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+
+              <div className="relative w-full lg:w-80">
+                <Search className="w-4 h-4 text-[#9B8F7F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar ferramenta ou tag..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-[4px] bg-[#0C0E12] border border-[#4F4539] focus:border-[#EFBE74] focus:outline-none text-sm text-[#E2E2E8] placeholder:text-[#9B8F7F] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {CATEGORY_TABS.map((tab) => {
+                const active = activeCategory === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveCategory(tab.id)}
+                    className={`px-4 py-1.5 rounded-[4px] font-mono text-xs uppercase tracking-wider transition-colors duration-150 ${
+                      active
+                        ? "bg-[#EFBE74] text-[#432C00] font-semibold"
+                        : "bg-[#1E2024] text-[#D3C4B4] border border-[#4F4539] hover:border-[#EFBE74]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
             </div>
           </div>
-        </SpotlightCard>
-      </div>
-    </section>
+
+          {filteredProjects.length === 0 ? (
+            <p className="text-center text-sm text-[#9B8F7F] py-10 font-mono">
+              Nenhum projeto encontrado para &ldquo;{query}&rdquo;.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredProjects.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] rounded-[4px] p-4 flex flex-col justify-between gap-3 transition-colors duration-150"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <h3 className="text-base font-semibold text-[#E2E2E8]">
+                        {item.title}
+                      </h3>
+                      <span className="font-mono text-[10px] text-[#EFBE74] uppercase">
+                        {item.demoUrl ? "LIVE" : "REPO"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#D3C4B4] leading-relaxed line-clamp-3">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#4F4539]/60 font-mono text-[11px]">
+                    {item.demoUrl ? (
+                      <a
+                        href={item.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#EFBE74] hover:underline"
+                      >
+                        Abrir App
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <span className="text-[#9B8F7F]">CLI / Monorepo</span>
+                    )}
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#D3C4B4] hover:text-[#E2E2E8] transition-colors"
+                    >
+                      <Github className="w-3 h-3" />
+                      GitHub
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Cross-link Banner to Full-Screen 3D Hub */}
+          <div className="mt-8 p-6 bg-[#1A1C20] border border-[#4F4539] rounded-[4px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-base font-semibold text-[#E2E2E8]">
+                Quer navegar pelos projetos em 3D em tela cheia?
+              </p>
+              <p className="text-sm text-[#D3C4B4] mt-0.5">
+                O Hub 3D em Three.js reúne os projetos em órbita interativa, com suporte a PT-BR e inglês.
+              </p>
+            </div>
+            <a
+              href={PROFILE.hub3d}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#EFBE74] hover:bg-[#C89B54] text-[#432C00] font-mono text-xs font-semibold uppercase tracking-wider shrink-0 transition-colors"
+            >
+              Abrir Hub 3D ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

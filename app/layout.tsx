@@ -1,34 +1,34 @@
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google"
+import { Alata, Instrument_Sans, Source_Code_Pro } from "next/font/google"
 import { MainLayout } from "@/components/layout/main-layout"
 import type { Metadata } from "next"
 import "./globals.css"
 
-const inter = Inter({
+const alata = Alata({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+  weight: ["400"],
+})
+
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const sourceCodePro = Source_Code_Pro({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
   weight: ["400", "500", "600"],
 })
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-})
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://wallison-dev.vercel.app"),
-  title: "Wallison Araujo (@WallisonWS) | Análise de Sistemas, Segurança de IA & Infra Zero-Trust",
+  title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
   description:
-    "Portfólio interativo em Three.js e Google AI Studio (Gemini) de Wallison Araujo: Analista de Sistemas, especialista em Infraestrutura Zero-Trust e criador de 24+ projetos open-source em Segurança de IA, Multi-Cloud IAM, SRE e Dados.",
+    "Portfólio de Wallison Araujo: Analista de Sistemas em medicina diagnóstica, raízes em infraestrutura de redes Zero-Trust e 24+ projetos open-source em Segurança de IA, Cloud IAM, SRE e Dados.",
   keywords: [
     "Wallison Araujo",
     "WallisonWS",
@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     "Microsoft Azure",
     "FortiGate",
     "pfSense",
-    "NetDevOps",
     "Three.js",
     "Google AI Studio",
     "Gemini",
@@ -49,9 +48,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Wallison Araujo", url: "https://github.com/WallisonWS" }],
   creator: "Wallison Araujo",
   openGraph: {
-    title: "Wallison Araujo (@WallisonWS) | Sistemas, Segurança de IA & Infra Zero-Trust",
+    title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
     description:
-      "Portfólio interativo 3D com 24+ ferramentas open-source local-first para segurança de LLMs, Cloud IAM (GCP/Azure/AWS), SRE e dados.",
+      "Portfólio interativo em Three.js com 24+ ferramentas open-source rodando direto no navegador, sem telemetria.",
     url: "https://wallison-dev.vercel.app/",
     siteName: "Wallison.dev",
     locale: "pt_BR",
@@ -76,9 +75,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`dark ${inter.variable} ${jetbrainsMono.variable} ${plusJakartaSans.variable}`}
+      className={`dark ${alata.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
-      <body className="bg-[#06070b] text-zinc-100 antialiased">
+      <body className="bg-[#111317] text-[#E2E2E8] font-sans antialiased selection:bg-[#EFBE74] selection:text-[#432C00]">
         <MainLayout>{children}</MainLayout>
       </body>
     </html>

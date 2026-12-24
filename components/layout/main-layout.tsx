@@ -19,7 +19,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       forcedTheme="dark"
       disableTransitionOnChange
     >
-      <div className="relative min-h-screen bg-[#06070b] text-zinc-100 selection:bg-sky-500/30 selection:text-sky-100">
+      <div className="relative min-h-screen bg-[#111317] text-[#E2E2E8] selection:bg-[#EFBE74] selection:text-[#432C00]">
         <ThreeBackground />
         <Navbar />
         <main className="relative z-10">{children}</main>
