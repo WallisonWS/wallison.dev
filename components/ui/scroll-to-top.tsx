@@ -37,14 +37,15 @@ export const ScrollToTop = () => {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
-          className="fixed bottom-8 right-8 z-50"
+          className="fixed bottom-24 right-7 z-40"
         >
           <Button
             onClick={scrollToTop}
             size="icon"
-            className="rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg"
+            aria-label="Voltar ao topo"
+            className="rounded-full bg-zinc-950/85 hover:bg-zinc-900 border border-white/15 hover:border-sky-400/50 text-zinc-300 hover:text-sky-300 backdrop-blur-xl shadow-lg"
           >
-            <ArrowUp className="h-5 w-5" />
+            <ArrowUp className="h-4 w-4" />
           </Button>
         </motion.div>
       )}

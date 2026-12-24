@@ -1,17 +1,11 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
-import { Github, Linkedin, Mail, ExternalLink } from "lucide-react"
+import { Github, Linkedin, Mail, ExternalLink, Heart } from "lucide-react"
+import { PROFILE } from "@/lib/portfolio-data"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
-
-  const socialLinks = [
-    { name: "GitHub", icon: Github, href: "https://github.com/WallisonWS" },
-    { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com/in/wallisonaraujo" },
-    { name: "Email", icon: Mail, href: "mailto:wallisonoficial85@gmail.com" },
-  ]
 
   const footerLinks = [
     { name: "Início", href: "#home" },
@@ -22,117 +16,120 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative border-t border-neutral-800 mt-20">
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent to-background/80 -translate-y-full h-40" />
-
-      <div className="container-custom py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <Link href="/" className="inline-block">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
-                  Wallison.dev
-                </h3>
-              </Link>
-              <p className="mt-2 text-neutral-400 max-w-md">
-                Administrador de TI / Redes e Desenvolvedor especializado em infraestrutura segura, cibersegurança, automação (NetDevOps) e sistemas.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="flex space-x-4"
-            >
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-neutral-800 text-neutral-300 hover:bg-primary-900 hover:text-primary-300 transition-colors"
-                  aria-label={link.name}
-                >
-                  <link.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </motion.div>
+    <footer className="relative z-10 border-t border-white/[0.08] bg-zinc-950/80 backdrop-blur-xl mt-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-5 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-sky-400" />
+              <span className="text-lg font-bold text-white">Wallison.dev</span>
+              <span className="text-xs font-mono text-zinc-500">{PROFILE.handle}</span>
+            </Link>
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-md">
+              Analista de Sistemas no Brasil com base prática em redes e infraestrutura.
+              Criando ferramentas open-source gratuitas e sem rastreamento para segurança de IA,
+              cloud e dados.
+            </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-300 hover:text-white transition-colors"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-300 hover:text-sky-300 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                aria-label="E-mail"
+                className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-300 hover:text-indigo-300 transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href={PROFILE.sponsors}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Sponsors"
+                className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-300 hover:text-rose-300 transition-colors"
+              >
+                <Heart className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <h4 className="text-lg font-semibold text-white mb-4">Navegação</h4>
-              <ul className="space-y-2">
-                {footerLinks.map((link) => (
-                  <li key={link.name}>
-                    <Link href={link.href} className="text-neutral-400 hover:text-primary-400 transition-colors">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-4">
+              Navegação
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              {footerLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-zinc-400 hover:text-sky-300 transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <h4 className="text-lg font-semibold text-white mb-4">Contato</h4>
-              <ul className="space-y-3">
-                <li className="flex items-start">
-                  <Mail className="w-5 h-5 text-primary-400 mt-0.5 mr-2" />
-                  <a
-                    href="mailto:wallisonoficial85@gmail.com"
-                    className="text-neutral-400 hover:text-primary-400 transition-colors"
-                  >
-                    wallisonoficial85@gmail.com
-                  </a>
-                </li>
-                <li className="flex items-start">
-                  <Linkedin className="w-5 h-5 text-primary-400 mt-0.5 mr-2" />
-                  <a
-                    href="https://linkedin.com/in/wallisonaraujo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-neutral-400 hover:text-primary-400 transition-colors flex items-center"
-                  >
-                    linkedin.com/in/wallisonaraujo
-                    <ExternalLink className="w-3 h-3 ml-1" />
-                  </a>
-                </li>
-              </ul>
-            </motion.div>
+          <div className="md:col-span-4">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-4">
+              Ecossistema &amp; Contato
+            </h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a
+                  href={PROFILE.hub3d}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sky-300 hover:text-sky-200 transition-colors"
+                >
+                  Hub 3D Interativo (Three.js)
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="text-zinc-400 hover:text-white transition-colors font-mono text-xs"
+                >
+                  {PROFILE.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors font-mono text-xs"
+                >
+                  linkedin.com/in/osintpaw
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="border-t border-neutral-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center"
-        >
-          <p className="text-neutral-500 text-sm">© {currentYear} Wallison Araujo. Todos os direitos reservados.</p>
-          <p className="text-neutral-500 text-sm mt-2 sm:mt-0">
-            Desenvolvido com <span className="text-accent-500">♥</span> e Next.js
-          </p>
-        </motion.div>
+        <div className="border-t border-white/[0.07] mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-zinc-500 font-mono">
+          <p>© {currentYear} {PROFILE.name} ({PROFILE.handle}). Todos os direitos reservados.</p>
+          <p>Next.js · Three.js WebGL · Google AI Studio (Gemini)</p>
+        </div>
       </div>
     </footer>
   )
 }
-

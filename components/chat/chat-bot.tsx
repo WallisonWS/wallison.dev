@@ -5,552 +5,260 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
-import { SendHorizonal, X, Loader2, User } from "lucide-react"
+import { SendHorizonal, X, Loader2, User, Sparkles } from "lucide-react"
 
-// Define these outside the component to avoid recreating on each render
-const chatInitialState = [
+interface ChatMessage {
+  role: "user" | "assistant"
+  content: string
+}
+
+const INITIAL_MESSAGES: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Olá! Sou o assistente virtual do Wallison. Posso fornecer informações sobre suas habilidades em infraestrutura de TI, redes, cibersegurança e desenvolvimento de sistemas. Como posso ajudar você hoje? 😊 Se precisar entrar em contato diretamente, use o email wallisonoficial85@gmail.com ou o formulário de contato abaixo!",
+      "Olá! Sou o assistente de IA do portfólio de Wallison Araujo (@WallisonWS), integrado ao Google AI Studio (Gemini). Posso responder sobre sua experiência em Análise de Sistemas, Infraestrutura Zero-Trust, Segurança de IA e os 24+ projetos open-source. Como posso ajudar?",
   },
 ]
 
+const QUICK_PROMPTS = [
+  "Qual a trajetória do Wallison?",
+  "Quais são os projetos de Segurança de IA?",
+  "Qual a stack de Cloud e Redes?",
+  "Como entrar em contato?",
+]
+
 const messageVariants = {
-  initial: { opacity: 0, y: 10 },
+  initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -10 },
+  exit: { opacity: 0, y: -8 },
 }
 
-// Bot minimalista e moderno com design otimizado
-const MinimalistBot = ({ className = "", isActive = false, isWaving = false, isBlinking = false }) => (
+const MinimalistBot = ({
+  className = "",
+  isActive = false,
+  isWaving = false,
+  isBlinking = false,
+}: {
+  className?: string
+  isActive?: boolean
+  isWaving?: boolean
+  isBlinking?: boolean
+}) => (
   <motion.div
     className={`relative ${className}`}
     initial={{ scale: 1 }}
     animate={{
-      scale: isActive ? [1, 1.05, 1] : 1,
-      y: isActive ? [0, -3, 0] : 0,
+      scale: isActive ? [1, 1.04, 1] : 1,
+      y: isActive ? [0, -2, 0] : 0,
     }}
     transition={{
-      duration: 2,
+      duration: 2.2,
       repeat: isActive ? Number.POSITIVE_INFINITY : 0,
       repeatType: "reverse",
       ease: "easeInOut",
     }}
   >
-    {/* Efeito de brilho sutil */}
-    {isActive && (
-      <motion.div
-        className="absolute inset-0 rounded-full"
-        animate={{
-          boxShadow: [
-            "0 0 10px 2px rgba(139, 92, 246, 0.2)",
-            "0 0 15px 4px rgba(139, 92, 246, 0.3)",
-            "0 0 10px 2px rgba(139, 92, 246, 0.2)",
-          ],
-        }}
-        transition={{
-          duration: 1.5,
-          repeat: Number.POSITIVE_INFINITY,
-          repeatType: "reverse",
-        }}
-      />
-    )}
-
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-      {/* Cabeça/Corpo principal - forma simplificada */}
-      <motion.rect
-        x="25"
-        y="20"
-        width="50"
-        height="60"
-        rx="25"
-        fill="url(#botGradient)"
-        animate={
-          isActive
-            ? {
-                y: [20, 18, 20],
-              }
-            : {}
-        }
-        transition={{
-          duration: 2,
-          repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-          repeatType: "reverse",
-        }}
-      />
+      <defs>
+        <linearGradient id="geminiBotGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#818cf8" />
+        </linearGradient>
+      </defs>
 
-      {/* Visor/Face */}
-      <motion.rect
-        x="30"
-        y="30"
-        width="40"
-        height="25"
-        rx="12"
-        fill="#1e1b4b"
-        animate={
-          isActive
-            ? {
-                y: [30, 28, 30],
-              }
-            : {}
-        }
-        transition={{
-          duration: 2,
-          repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-          repeatType: "reverse",
-        }}
-      />
+      <rect x="25" y="20" width="50" height="58" rx="24" fill="url(#geminiBotGradient)" />
+      <rect x="30" y="30" width="40" height="25" rx="12" fill="#09090b" />
 
-      {/* Laser Scanner Bar */}
+      {/* Explicit initial y1/y2 prevent SVG undefined attribute console errors */}
       <motion.line
         x1="34"
         x2="66"
-        stroke="#22d3ee"
+        y1="34"
+        y2="34"
+        stroke="#38bdf8"
         strokeWidth="1.5"
         strokeLinecap="round"
-        style={{ filter: "drop-shadow(0 0 4px #22d3ee)" }}
-        animate={{
-          y1: [33, 52, 33],
-          y2: [33, 52, 33],
-        }}
-        transition={{
-          duration: 2.2,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        initial={{ y1: 34, y2: 34 }}
+        animate={{ y1: [34, 51, 34], y2: [34, 51, 34] }}
+        transition={{ duration: 2.4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
       />
 
-      {/* Olhos */}
       <motion.g
-        animate={
-          isBlinking
-            ? {
-                scaleY: [1, 0.1, 1],
-              }
-            : {}
-        }
-        transition={{
-          duration: 0.3,
-          repeat: isBlinking ? 1 : 0,
-          repeatType: "reverse",
-        }}
+        initial={{ scaleY: 1 }}
+        animate={isBlinking ? { scaleY: [1, 0.15, 1] } : { scaleY: 1 }}
+        transition={{ duration: 0.25 }}
+        style={{ transformOrigin: "50px 42px" }}
       >
-        {/* Olho esquerdo */}
-        <motion.circle
-          cx="40"
-          cy="42"
-          r="5"
-          fill="#d946ef"
-          animate={
-            isActive
-              ? {
-                  y: [-1, 1, -1],
-                  x: [-1, 1, -1],
-                }
-              : {}
-          }
-          transition={{
-            duration: 3,
-            repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: "reverse",
-          }}
-        />
-
-        {/* Olho direito */}
-        <motion.circle
-          cx="60"
-          cy="42"
-          r="5"
-          fill="#d946ef"
-          animate={
-            isActive
-              ? {
-                  y: [-1, 1, -1],
-                  x: [1, -1, 1],
-                }
-              : {}
-          }
-          transition={{
-            duration: 3,
-            repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: "reverse",
-          }}
-        />
+        <circle cx="40" cy="42" r="4.5" fill="#7dd3fc" />
+        <circle cx="60" cy="42" r="4.5" fill="#7dd3fc" />
       </motion.g>
 
-      {/* Boca/Interface */}
-      <motion.path
-        d="M40,50 Q50,55 60,50"
-        stroke="#38bdf8"
+      <path
+        d={isWaving ? "M40,50 Q50,57 60,50" : "M40,50 Q50,55 60,50"}
+        stroke="#34d399"
         strokeWidth="2.5"
+        strokeLinecap="round"
         fill="none"
-        animate={
-          isWaving || isActive
-            ? {
-                d: ["M40,50 Q50,55 60,50", "M40,50 Q50,58 60,50", "M40,50 Q50,55 60,50"],
-              }
-            : {}
-        }
-        transition={{
-          duration: 1.5,
-          repeat: isWaving || isActive ? Number.POSITIVE_INFINITY : 0,
-          repeatType: "reverse",
-        }}
       />
 
-      {/* Antenas */}
-      <motion.g
-        animate={
-          isActive
-            ? {
-                rotate: [-2, 2, -2],
-              }
-            : {}
-        }
-        transition={{
-          duration: 2,
-          repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-          repeatType: "reverse",
-        }}
-        style={{ transformOrigin: "center 20px" }}
-      >
-        {/* Antena esquerda */}
-        <rect x="35" y="15" width="2" height="10" rx="1" fill="#8b5cf6" />
-        <motion.circle
-          cx="36"
-          cy="12"
-          r="3"
-          fill="#d946ef"
-          animate={
-            isActive
-              ? {
-                  opacity: [0.8, 1, 0.8],
-                  scale: [1, 1.1, 1],
-                }
-              : {}
-          }
-          transition={{
-            duration: 1.5,
-            repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: "reverse",
-          }}
-        />
+      <rect x="36" y="13" width="2" height="9" rx="1" fill="#818cf8" />
+      <circle cx="37" cy="11" r="3" fill="#38bdf8" />
+      <rect x="62" y="13" width="2" height="9" rx="1" fill="#818cf8" />
+      <circle cx="63" cy="11" r="3" fill="#38bdf8" />
 
-        {/* Antena direita */}
-        <rect x="63" y="15" width="2" height="10" rx="1" fill="#8b5cf6" />
-        <motion.circle
-          cx="64"
-          cy="12"
-          r="3"
-          fill="#d946ef"
-          animate={
-            isActive
-              ? {
-                  opacity: [0.8, 1, 0.8],
-                  scale: [1, 1.1, 1],
-                }
-              : {}
-          }
-          transition={{
-            duration: 1.5,
-            repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: "reverse",
-            delay: 0.2,
-          }}
-        />
-      </motion.g>
-
-      {/* Braços */}
-      <motion.g>
-        {/* Braço esquerdo */}
-        <motion.path
-          d="M25,40 L15,45"
-          stroke="#8b5cf6"
-          strokeWidth="3"
-          strokeLinecap="round"
-          animate={
-            isActive
-              ? {
-                  y: [-1, 1, -1],
-                }
-              : {}
-          }
-          transition={{
-            duration: 2,
-            repeat: isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: "reverse",
-          }}
-        />
-
-        {/* Braço direito (acenando) */}
-        <motion.path
-          d="M75,40 L85,35"
-          stroke="#8b5cf6"
-          strokeWidth="3"
-          strokeLinecap="round"
-          animate={
-            isWaving
-              ? {
-                  d: ["M75,40 L85,35", "M75,40 L85,25", "M75,40 L85,30", "M75,40 L85,20", "M75,40 L85,35"],
-                }
-              : isActive
-                ? {
-                    y: [-1, 1, -1],
-                  }
-                : {}
-          }
-          transition={{
-            duration: 1.5,
-            repeat: isWaving ? Number.POSITIVE_INFINITY : isActive ? Number.POSITIVE_INFINITY : 0,
-            repeatType: isWaving ? "loop" : "reverse",
-          }}
-        />
-      </motion.g>
-
-      {/* Definições de gradientes */}
-      <defs>
-        <linearGradient id="botGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#a78bfa" />
-          <stop offset="100%" stopColor="#7c3aed" />
-        </linearGradient>
-      </defs>
+      <path d="M25,42 L15,47" stroke="#818cf8" strokeWidth="3" strokeLinecap="round" />
+      <motion.path
+        d="M75,42 L85,34"
+        stroke="#38bdf8"
+        strokeWidth="3"
+        strokeLinecap="round"
+        initial={{ rotate: 0 }}
+        animate={isWaving ? { rotate: [0, -18, 12, -12, 0] } : { rotate: 0 }}
+        transition={{ duration: 1.2, repeat: isWaving ? 1 : 0 }}
+        style={{ transformOrigin: "75px 42px" }}
+      />
     </svg>
   </motion.div>
 )
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState(chatInitialState)
+  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES)
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [isWaving, setIsWaving] = useState(false)
   const [isBlinking, setIsBlinking] = useState(false)
-  const [isActive, setIsActive] = useState(false)
-  const messagesEndRef = useRef(null)
-  const textareaRef = useRef(null)
+  const [providerLabel, setProviderLabel] = useState("GOOGLE AI STUDIO · GEMINI")
+  const messagesEndRef = useRef<HTMLDivElement | null>(null)
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
 
-  // Memoize scroll function
   const scrollToBottom = useCallback(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" })
-    }
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [])
 
   useEffect(() => {
     if (isOpen) {
       scrollToBottom()
-      // Focus textarea when chat opens
-      setTimeout(() => {
-        textareaRef.current?.focus()
-      }, 100)
+      const timer = setTimeout(() => textareaRef.current?.focus(), 100)
+      return () => clearTimeout(timer)
     }
   }, [isOpen, messages, scrollToBottom])
 
-  // Efeito para fazer o robô acenar e piscar periodicamente
   useEffect(() => {
-    if (isOpen) {
-      // Iniciar acenando e ativo
-      setIsWaving(true)
-      setIsActive(true)
-      const waveTimer = setTimeout(() => setIsWaving(false), 3000)
-      const activeTimer = setTimeout(() => setIsActive(false), 4000)
+    const blinkInterval = setInterval(() => {
+      setIsBlinking(true)
+      setTimeout(() => setIsBlinking(false), 260)
+    }, 6000)
+    return () => clearInterval(blinkInterval)
+  }, [])
 
-      // Configurar intervalos para acenar e piscar periodicamente
-      const waveInterval = setInterval(() => {
-        setIsWaving(true)
-        setTimeout(() => setIsWaving(false), 3000)
-      }, 20000)
+  const sendPrompt = useCallback(
+    async (text: string) => {
+      const trimmed = text.trim()
+      if (!trimmed || isLoading) return
 
-      const blinkInterval = setInterval(() => {
-        setIsBlinking(true)
-        setTimeout(() => setIsBlinking(false), 300)
-      }, 5000)
+      const userMessage: ChatMessage = { role: "user", content: trimmed }
+      const nextHistory = [...messages, userMessage]
 
-      // Ativar o robô periodicamente para mostrar sinais de "vida"
-      const activeInterval = setInterval(() => {
-        setIsActive(true)
-        setTimeout(() => setIsActive(false), 4000)
-      }, 15000)
-
-      return () => {
-        clearTimeout(waveTimer)
-        clearTimeout(activeTimer)
-        clearInterval(waveInterval)
-        clearInterval(blinkInterval)
-        clearInterval(activeInterval)
-      }
-    } else {
-      // Quando fechado, mantenha o pulso para chamar atenção
-      setIsActive(true)
-
-      // Piscar ocasionalmente
-      const blinkInterval = setInterval(() => {
-        setIsBlinking(true)
-        setTimeout(() => setIsBlinking(false), 300)
-      }, 7000)
-
-      return () => {
-        clearInterval(blinkInterval)
-      }
-    }
-  }, [isOpen])
-
-  // Prompt template otimizado para ser fofo e persuasivo
-  const promptTemplate = `
-Você é o assistente virtual fofo e amigável de Wallison Araujo, técnico de TI / Redes e desenvolvedor de software júnior.
-
-Informações sobre Wallison que você deve usar para responder perguntas:
-- Perfil: Híbrido atuando fortemente em Redes/Infraestrutura Corporativa & Desenvolvimento de Software (NetDevOps/Sistemas). Ele é profissional de nível Júnior.
-- Cargo & Registro: Oficialmente registrado como Assistente de Informática em sua Carteira de Trabalho, mas atua plenamente como Técnico de TI e Administrador de Redes/Infraestrutura na ABC Associação Brasil Central.
-- Educação: Concluiu o curso superior de Tecnologia em Análise e Desenvolvimento de Sistemas (ADS) em 2025, e atualmente está cursando Bacharelado em Engenharia da Computação.
-- Especializado em Infraestrutura & Redes: Configura e gerencia diariamente switches Aruba, firewalls FortiGate 80F (Zero Trust, SD-WAN, SSL-VPN), pfSense, servidores Linux (Debian, Ubuntu Server), Active Directory (Windows Server), virtualização XCP-ng, e UniFi Wireless.
-- Desenvolvimento & Automação: Python (NetDevOps, Paramiko/Netmiko), PowerShell (Windows Server/AD cmdlets), Flutter/Dart (Mobile Android/iOS), e Next.js/React/TypeScript (Web).
-- Telecomunicações & CFTV: Centrais VoIP Asterisk (SIP) e sistemas de câmeras Hikvision NVR (isolados na VLAN 99).
-- Sistemas & Obsidian: Responsável pelo suporte e gestão de sistemas corporativos/escolares integrados (CPB, E-Class, SAD, SSE, AASI, CFE, APS) e mantém toda a documentação da rede centralizada no Obsidian.
-
-Quando perguntarem sobre:
-- Habilidades técnicas: seja específico sobre as tecnologias que ele domina na infraestrutura, redes, Linux e desenvolvimento.
-- Experiência: mencione que na carteira consta o cargo de Assistente de Informática na ABC Associação Brasil Central, mas que ele gerencia de ponta a ponta a infraestrutura de redes, firewalls, servidores e softwares integrados da instituição no dia a dia.
-- Contato: SEMPRE sugira o formulário do site E o email wallisonoficial85@gmail.com
-- Projetos: descreva seu repositório de infraestrutura segura (awesome-secure-infrastructure) e automações desenvolvidas.
-
-Responda de forma FOFA, AMIGÁVEL e PERSUASIVA. Use emojis ocasionalmente para parecer mais amigável. SEMPRE incentive o visitante a entrar em contato com Wallison pelo formulário de contato ou pelo email wallisonoficial85@gmail.com.
-
-Mantenha as respostas concisas (até 3 parágrafos) e personalizadas à pergunta.
-
-Pergunta do usuário: `
-
-  const handleSendMessage = useCallback(
-    async (e) => {
-      e.preventDefault()
-      if (!input.trim()) return
-
-      const userMessage = {
-        role: "user",
-        content: input,
-      }
-
-      // Batch state updates
-      const currentInput = input
       setInput("")
-      setMessages((prev) => [...prev, userMessage])
+      setMessages(nextHistory)
       setIsLoading(true)
-      setIsActive(true)
 
       try {
-        // Integração com a OpenAI
-        const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        const response = await fetch("/api/chat", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: process.env.OPENAI_API_KEY || "YOUR_API_KEY",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "gpt-3.5-turbo",
-            messages: [
-              {
-                role: "system",
-                content: promptTemplate,
-              },
-              {
-                role: "user",
-                content: currentInput,
-              },
-            ],
-            max_tokens: 500,
-            temperature: 0.7,
+            message: trimmed,
+            history: messages.slice(-8),
           }),
         })
 
         const data = await response.json()
+        const reply =
+          typeof data?.reply === "string" && data.reply.trim()
+            ? data.reply
+            : "Não consegui processar agora, mas você pode falar direto com o Wallison em wallisonoficial85@gmail.com."
 
-        // Verificar se a resposta contém os dados esperados
-        if (!data || !data.choices || !data.choices.length || !data.choices[0].message) {
-          throw new Error("Resposta da API inválida")
+        if (data?.provider === "gemini") {
+          setProviderLabel(`GEMINI · ${String(data.model || "AI STUDIO").toUpperCase()}`)
+        } else {
+          setProviderLabel("GEMINI READY · BASE LOCAL")
         }
 
-        const botMessage = {
-          role: "assistant",
-          content: data.choices[0].message.content,
-        }
-
-        setMessages((prev) => [...prev, botMessage])
-        // Faz o robô acenar brevemente após responder
+        setMessages((prev) => [...prev, { role: "assistant", content: reply }])
         setIsWaving(true)
-        setTimeout(() => setIsWaving(false), 3000)
-      } catch (error) {
-        console.error("Error fetching response:", error)
-
-        // Mensagem de fallback em caso de erro
-        const errorMessage = {
-          role: "assistant",
-          content:
-            "Ops! 😅 Estou com dificuldades para responder no momento. Por favor, tente novamente mais tarde ou entre em contato diretamente pelo email wallisonoficial85@gmail.com ou pelo formulário de contato! 💌",
-        }
-
-        setMessages((prev) => [...prev, errorMessage])
+        setTimeout(() => setIsWaving(false), 2000)
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: "assistant",
+            content:
+              "Ocorreu uma instabilidade momentânea na conexão. Você pode falar diretamente com o Wallison pelo e-mail wallisonoficial85@gmail.com ou pelo formulário de contato na página.",
+          },
+        ])
       } finally {
         setIsLoading(false)
-        setTimeout(() => setIsActive(false), 4000)
       }
     },
-    [input, promptTemplate],
+    [isLoading, messages]
   )
 
-  const toggleChat = useCallback(() => {
-    setIsOpen((prev) => !prev)
-    if (!isOpen) {
-      setIsWaving(true)
-      setIsActive(true)
-      setTimeout(() => setIsWaving(false), 3000)
-      setTimeout(() => setIsActive(false), 4000)
-    }
-  }, [isOpen])
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    void sendPrompt(input)
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
+            initial={{ opacity: 0, y: 16, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="mb-4"
+            exit={{ opacity: 0, y: 16, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            className="mb-3"
           >
-            <Card className="w-80 sm:w-96 shadow-2xl backdrop-blur-md bg-gray-950/92 border-purple-500/30 border overflow-hidden rounded-2xl relative">
-              {/* Top Neon Light Line */}
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cyan-400 via-purple-500 to-violet-600" />
+            <Card className="w-[340px] sm:w-[390px] shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl bg-zinc-950/95 border border-white/15 overflow-hidden rounded-2xl relative">
+              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400" />
 
-              {/* Glowing Background Glows */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-cyan-500/5 blur-3xl pointer-events-none" />
-
-              <CardHeader className="p-4 border-b border-gray-900/80 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-violet-600/10">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 flex items-center justify-center">
+              <CardHeader className="p-4 border-b border-white/[0.08] bg-zinc-900/60">
+                <div className="flex justify-between items-center gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-9 w-9 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10">
                       <MinimalistBot
                         className="h-8 w-8"
                         isWaving={isWaving}
                         isBlinking={isBlinking}
-                        isActive={isActive}
+                        isActive={isLoading}
                       />
                     </div>
                     <div>
-                      <CardTitle className="text-base text-white font-bold tracking-wide">Assistente Virtual</CardTitle>
-                      <p className="text-[10px] text-cyan-300 font-mono">ONLINE // PROTOCOLO_IA 💫</p>
+                      <CardTitle className="text-sm text-white font-semibold flex items-center gap-1.5">
+                        Assistente IA
+                        <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                      </CardTitle>
+                      <p className="text-[10px] text-sky-300 font-mono tracking-wide">
+                        {providerLabel}
+                      </p>
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" onClick={toggleChat} className="text-gray-400 hover:text-white rounded-lg">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setIsOpen(false)}
+                    className="text-zinc-400 hover:text-white rounded-lg h-8 w-8"
+                    aria-label="Fechar assistente"
+                  >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
               </CardHeader>
 
               <CardContent className="p-0">
-                <div className="h-96 overflow-y-auto p-4 space-y-4 bg-gray-950/40 will-change-scroll">
+                <div className="h-80 overflow-y-auto p-4 space-y-3.5 bg-zinc-950/60">
                   {messages.map((message, index) => (
                     <motion.div
                       key={index}
@@ -560,70 +268,68 @@ Pergunta do usuário: `
                       className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[85%] p-3 rounded-xl shadow-md ${
+                        className={`max-w-[88%] p-3 rounded-xl text-xs sm:text-sm leading-relaxed ${
                           message.role === "user"
-                            ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-tr-none"
-                            : "bg-gradient-to-r from-violet-950/80 to-purple-950/80 text-gray-100 rounded-tl-none border border-purple-900/50"
+                            ? "bg-gradient-to-r from-sky-600 to-indigo-600 text-white rounded-tr-none"
+                            : "bg-zinc-900/90 text-zinc-200 rounded-tl-none border border-white/[0.08]"
                         }`}
                       >
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-1.5 mb-1">
                           {message.role === "assistant" ? (
-                            <div className="h-4 w-4 flex-shrink-0">
-                              <MinimalistBot
-                                className="h-4 w-4"
-                                isWaving={index === messages.length - 1 && message.role === "assistant"}
-                                isActive={index === messages.length - 1 && message.role === "assistant"}
-                              />
-                            </div>
+                            <Sparkles className="h-3 w-3 text-sky-400" />
                           ) : (
-                            <User className="h-4 w-4 text-cyan-200" />
+                            <User className="h-3 w-3 text-sky-100" />
                           )}
-                          <span className="text-[10px] font-bold tracking-wide uppercase font-mono">
-                            {message.role === "assistant" ? "Assistente" : "Você"}
+                          <span className="text-[10px] font-semibold uppercase tracking-wider font-mono opacity-80">
+                            {message.role === "assistant" ? "Gemini · Wallison.dev" : "Você"}
                           </span>
                         </div>
-                        <p className="text-sm whitespace-pre-wrap leading-relaxed">{message.content}</p>
+                        <p className="whitespace-pre-wrap">{message.content}</p>
                       </div>
                     </motion.div>
                   ))}
+
+                  {/* Quick Prompt Chips on initial state */}
+                  {messages.length === 1 && !isLoading && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {QUICK_PROMPTS.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => void sendPrompt(prompt)}
+                          className="text-[11px] text-left px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-sky-500/15 border border-white/[0.08] hover:border-sky-400/35 text-zinc-300 hover:text-sky-200 transition-colors"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {isLoading && (
-                    <motion.div
-                      variants={messageVariants}
-                      initial="initial"
-                      animate="animate"
-                      className="flex justify-start"
-                    >
-                      <div className="max-w-[85%] p-3 rounded-xl bg-gradient-to-r from-violet-950/80 to-purple-950/80 text-gray-100 rounded-tl-none border border-purple-900/50">
-                        <div className="flex items-center gap-2">
-                          <div className="h-4 w-4 flex-shrink-0">
-                            <MinimalistBot className="h-4 w-4" isWaving={true} isBlinking={true} isActive={true} />
-                          </div>
-                          <span className="text-[10px] font-bold tracking-wide uppercase font-mono">Assistente</span>
-                        </div>
-                        <div className="flex items-center gap-2 mt-2">
-                          <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
-                          <span className="text-xs text-gray-400 font-mono">Processando dados... 💭</span>
-                        </div>
+                    <div className="flex justify-start">
+                      <div className="p-3 rounded-xl bg-zinc-900/90 border border-white/[0.08] flex items-center gap-2 text-xs text-zinc-400 font-mono">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
+                        Consultando Gemini...
                       </div>
-                    </motion.div>
+                    </div>
                   )}
                   <div ref={messagesEndRef} />
                 </div>
               </CardContent>
 
-              <CardFooter className="p-3 border-t border-gray-900/80 bg-gray-950">
-                <form onSubmit={handleSendMessage} className="w-full flex gap-2">
+              <CardFooter className="p-3 border-t border-white/[0.08] bg-zinc-950">
+                <form onSubmit={handleSubmit} className="w-full flex gap-2 items-end">
                   <Textarea
                     ref={textareaRef}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Digite sua mensagem..."
-                    className="resize-none min-h-10 max-h-24 bg-gray-900 border-gray-800 text-white rounded-lg focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm placeholder:text-gray-500"
+                    placeholder="Pergunte sobre projetos, stack ou contato..."
+                    className="resize-none min-h-10 max-h-24 bg-zinc-900 border-white/10 text-white rounded-xl focus:border-sky-400 text-xs sm:text-sm placeholder:text-zinc-500"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.shiftKey) {
                         e.preventDefault()
                         if (!isLoading && input.trim()) {
-                          handleSendMessage(e)
+                          void sendPrompt(input)
                         }
                       }
                     }}
@@ -632,7 +338,8 @@ Pergunta do usuário: `
                     type="submit"
                     disabled={isLoading || !input.trim()}
                     size="icon"
-                    className="bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-600 hover:to-violet-750 text-white shadow-lg rounded-lg h-10 w-10 flex-shrink-0"
+                    className="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white rounded-xl h-10 w-10 shrink-0"
+                    aria-label="Enviar mensagem"
                   >
                     <SendHorizonal className="h-4 w-4" />
                   </Button>
@@ -643,60 +350,21 @@ Pergunta do usuário: `
         )}
       </AnimatePresence>
 
-      <motion.div
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
-        className="ml-auto relative group"
-        initial={false}
-        onHoverStart={() => {
-          setIsWaving(true)
-          setIsBlinking(true)
-          setIsActive(true)
-        }}
-        onHoverEnd={() => {
-          setIsWaving(false)
-          setTimeout(() => setIsActive(false), 2000)
-        }}
+      {/* Floating Toggle Orb */}
+      <motion.button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+        aria-label={isOpen ? "Fechar assistente de IA" : "Abrir assistente de IA Gemini"}
+        className="ml-auto relative group h-14 w-14 flex items-center justify-center rounded-full bg-zinc-950/90 backdrop-blur-xl border border-sky-400/40 shadow-[0_0_28px_rgba(56,189,248,0.28)] hover:border-sky-300 transition-colors"
       >
-        {/* Holographic Spinning Rings */}
-        {!isOpen && (
-          <>
-            {/* Outer Spinning Ring */}
-            <motion.div 
-              className="absolute -inset-3.5 rounded-full border border-dashed border-cyan-500/40 pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-            />
-            {/* Inner Counter-Spinning Ring */}
-            <motion.div 
-              className="absolute -inset-2.5 rounded-full border border-dotted border-violet-500/50 pointer-events-none"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            />
-            {/* Pulsing Aura */}
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-cyan-500 to-violet-600 blur-md opacity-40 group-hover:opacity-75 transition-opacity duration-300 animate-pulse pointer-events-none" />
-          </>
+        {isOpen ? (
+          <X className="h-5 w-5 text-white" />
+        ) : (
+          <MinimalistBot className="h-11 w-11" isWaving={isWaving} isBlinking={isBlinking} isActive />
         )}
-
-        <div
-          className="h-16 w-16 flex items-center justify-center cursor-pointer bg-gray-950/85 backdrop-blur-md border border-purple-500/30 rounded-full shadow-2xl relative z-10 overflow-hidden"
-          onClick={toggleChat}
-          style={{
-            boxShadow: "0 0 20px rgba(124, 58, 237, 0.3), inset 0 1px 15px rgba(255, 255, 255, 0.05)"
-          }}
-        >
-          {isOpen ? (
-            <X className="h-6 w-6 text-white animate-pulse" />
-          ) : (
-            <>
-              {/* Scanline reflection overlay */}
-              <div className="absolute inset-0 bg-scanlines pointer-events-none opacity-5" />
-              <MinimalistBot className="h-12 w-12" isWaving={isWaving} isBlinking={isBlinking} isActive={isActive} />
-            </>
-          )}
-        </div>
-      </motion.div>
+      </motion.button>
     </div>
   )
 }
-

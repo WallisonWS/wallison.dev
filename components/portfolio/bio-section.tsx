@@ -1,241 +1,268 @@
 "use client"
+
 import { motion } from "framer-motion"
 import {
-  Code,
-  Server,
-  Globe,
-  Database,
   UserRound,
   GraduationCap,
-  Calendar,
   Briefcase,
-  Heart,
-  Coffee,
-  MapPin,
   Shield,
   Network,
+  Cpu,
+  Database,
+  MapPin,
+  Lock,
+  Sparkles,
 } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { EDUCATION, EXPERIENCE, IMPACT_METRICS } from "@/lib/portfolio-data"
+
+const PILLARS = [
+  {
+    icon: Cpu,
+    title: "Análise de Sistemas",
+    desc: "Rotina real em sistemas de saúde, integrações entre bases e código simples de manter.",
+    color: "text-sky-400",
+    glow: "bg-sky-500/15 border-sky-400/25",
+  },
+  {
+    icon: Shield,
+    title: "Segurança de IA & Cloud",
+    desc: "Proteção contra Prompt Injection, auditoria de permissões em GCP/Azure e cuidado com LGPD.",
+    color: "text-violet-400",
+    glow: "bg-violet-500/15 border-violet-400/25",
+  },
+  {
+    icon: Network,
+    title: "Redes & Infraestrutura",
+    desc: "Mão na massa com FortiGate, pfSense, switches Aruba, VLANs, Active Directory, XCP-ng e Linux.",
+    color: "text-indigo-400",
+    glow: "bg-indigo-500/15 border-indigo-400/25",
+  },
+  {
+    icon: Database,
+    title: "Dados sem Upload",
+    desc: "Ferramentas de SQL e BI que rodam no seu próprio navegador, sem enviar planilhas para fora.",
+    color: "text-emerald-400",
+    glow: "bg-emerald-500/15 border-emerald-400/25",
+  },
+]
 
 export default function BioSection() {
   return (
-    <section className="py-14 px-4" id="about">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }} // Optimize by only animating once
-        transition={{ duration: 0.8 }}
-        className="max-w-5xl mx-auto"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 dark:from-cyan-300 dark:via-blue-400 dark:to-purple-500">
-          Sobre Mim
-        </h2>
+    <section className="py-24 px-4 relative" id="about">
+      <div className="max-w-6xl mx-auto">
+        {/* Real Engineering Impact KPI Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
+        >
+          {IMPACT_METRICS.map((metric) => (
+            <div
+              key={metric.label}
+              className="rounded-2xl bg-zinc-950/75 border border-white/[0.08] backdrop-blur-xl p-5 hover:border-sky-400/30 transition-colors"
+            >
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-sky-200 to-sky-400">
+                {metric.value}
+              </div>
+              <div className="text-sm font-medium text-white mt-1.5">
+                {metric.label}
+              </div>
+              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                {metric.detail}
+              </p>
+            </div>
+          ))}
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-mono uppercase tracking-wider mb-4">
+            <UserRound className="w-3.5 h-3.5" />
+            Trajetória &amp; Engenharia
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+            Sobre Mim
+          </h2>
+        </motion.div>
+
+        {/* Bio + Experience/Education Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left Narrative Card */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 rounded-2xl bg-zinc-950/75 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between shadow-xl"
           >
-            <Card className="bg-gray-900/70 backdrop-blur-sm shadow-xl border-none h-full hover:shadow-cyan-500/10 transition-all">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-6">
-                  <div className="bg-gradient-to-br from-blue-500 to-cyan-500 p-3 rounded-full mr-4">
-                    <UserRound className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-400">
-                    Quem sou eu
-                  </h3>
+            <div>
+              <div className="flex items-center gap-3.5 mb-6">
+                <div className="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                  <UserRound className="w-5 h-5" />
                 </div>
-
-                <p className="text-gray-300 mb-5 leading-relaxed">
-                  Olá! Sou o Wallison Araujo. Minha jornada profissional é definida pela paixão em conectar o mundo físico das redes de computadores com o universo lógico do desenvolvimento de software. Atuo no modelo híbrido, aplicando conceitos modernos de **NetDevOps** para transformar a estabilidade e a segurança de ambientes de TI corporativos em código limpo, eficiente e automatizado.
-                </p>
-
-                <p className="text-gray-300 mb-5 leading-relaxed">
-                  Atualmente, sou responsável pela infraestrutura de rede, servidores e cibersegurança da *ABC Associação Brasil Central*. No meu dia a dia operacional, gerencio switches Aruba, firewalls FortiGate 80F sob arquitetura **Zero Trust**, firewalls pfSense, redes Wi-Fi UniFi e servidores de virtualização XCP-ng. Minha missão é garantir alta disponibilidade de serviços críticos de forma segura e escalável.
-                </p>
-
-                <p className="text-gray-300 mb-5 leading-relaxed">
-                  Além da infraestrutura física e virtual, desenvolvo soluções modernas como desenvolvedor júnior utilizando React, Next.js, Flutter e Dart. Aplico scripts em Python e PowerShell para automatizar a gerência e o backup de equipamentos de rede, mantendo toda a documentação da infraestrutura viva, centralizada e organizada no **Obsidian**.
-                </p>
-
-                <div className="flex flex-wrap gap-3 mt-6">
-                  <div className="flex items-center text-sm bg-gray-800/80 px-3 py-1 rounded-full">
-                    <Heart className="h-3 w-3 text-pink-500 mr-2" />
-                    <span className="text-gray-300">Coding</span>
-                  </div>
-                  <div className="flex items-center text-sm bg-gray-800/80 px-3 py-1 rounded-full">
-                    <Coffee className="h-3 w-3 text-amber-500 mr-2" />
-                    <span className="text-gray-300">Café</span>
-                  </div>
-                  <div className="flex items-center text-sm bg-gray-800/80 px-3 py-1 rounded-full">
-                    <MapPin className="h-3 w-3 text-red-500 mr-2" />
-                    <span className="text-gray-300">Brasil</span>
-                  </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white">Quem sou eu</h3>
+                  <p className="text-xs font-mono text-zinc-400">
+                    Wallison Araujo · @WallisonWS
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+
+              <div className="space-y-4 text-sm text-zinc-300 leading-relaxed">
+                <p>
+                  Oi! Eu sou o <strong className="text-white font-semibold">Wallison Araujo</strong>.
+                  Hoje atuo como <strong className="text-sky-300 font-medium">Analista de Sistemas</strong> na área de
+                  medicina diagnóstica no Brasil. Sou formado em{" "}
+                  <strong className="text-white font-medium">Análise e Desenvolvimento de Sistemas (ADS)</strong>{" "}
+                  e estou cursando pós-graduação em <strong className="text-white font-medium">Engenharia de Software</strong>.
+                </p>
+
+                <p>
+                  Antes de migrar para análise de sistemas, passei o dia a dia na linha de frente da{" "}
+                  <strong className="text-white font-medium">infraestrutura de TI</strong> — administrando
+                  firewalls <strong className="text-white font-medium">FortiGate</strong> e{" "}
+                  <strong className="text-white font-medium">pfSense</strong>, switches{" "}
+                  <strong className="text-white font-medium">Aruba</strong>, VLANs, Active Directory,
+                  redes UniFi e servidores virtualizados em XCP-ng.
+                </p>
+
+                <p>
+                  Ter começado pela rede e pelo suporte prático moldou a forma como desenvolvo hoje:
+                  código direto, confiável e com atenção real à segurança e à privacidade (
+                  <strong className="text-emerald-300 font-medium">LGPD</strong>). No tempo livre, crio
+                  ferramentas open-source gratuitas para problemas de segurança de IA, cloud, redes e
+                  análise de dados — todas sem rastreamento.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 mt-7 pt-5 border-t border-white/[0.07]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-full">
+                <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                Brasil
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-full">
+                <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                Zero-Trust &amp; LGPD
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-full">
+                <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+                Open-Source Builder
+              </span>
+            </div>
           </motion.div>
 
+          {/* Right Column: Experience + Education */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="space-y-6"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-7 flex flex-col gap-6"
           >
-            <Card className="bg-gray-900/70 backdrop-blur-sm shadow-xl border-none hover:shadow-purple-500/10 transition-all">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gradient-to-br from-purple-500 to-pink-500 p-2 rounded-full mr-4">
-                    <GraduationCap className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">
-                    Formação
-                  </h3>
+            {/* Experience Card */}
+            <div className="rounded-2xl bg-zinc-950/75 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-7 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                  <Briefcase className="w-5 h-5" />
                 </div>
+                <h3 className="text-lg font-semibold text-white">Experiência &amp; Atuação</h3>
+              </div>
 
-                <div className="ml-12">
-                  <div className="flex items-start mb-4 group">
-                    <div className="w-1 h-full bg-gradient-to-b from-purple-500 to-pink-500 rounded-full absolute -ml-6 mt-1 h-[70px]"></div>
-                    <Calendar className="h-4 w-4 text-purple-400 mr-2 mt-1 flex-shrink-0 group-hover:text-purple-300 transition-colors" />
-                    <div>
-                      <p className="font-medium text-gray-300 group-hover:text-white transition-colors">
-                        2026 - Presente <span className="text-purple-400">(Em andamento)</span>
-                      </p>
-                      <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
-                        Bacharelado em Engenharia da Computação
-                      </p>
-                      <p className="text-xs text-gray-500 italic">Ensino Superior / Graduação</p>
+              <div className="space-y-6 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-emerald-400/60 before:via-sky-400/40 before:to-transparent">
+                {EXPERIENCE.map((exp) => (
+                  <div key={exp.role} className="pl-7 relative">
+                    <span className="w-3.5 h-3.5 rounded-full bg-zinc-950 border-2 border-emerald-400 absolute left-0 top-1" />
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded">
+                        {exp.period}
+                      </span>
+                      <span className="text-xs font-mono text-zinc-400">{exp.sector}</span>
+                    </div>
+                    <h4 className="text-base font-semibold text-white">{exp.role}</h4>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mt-1.5">
+                      {exp.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {exp.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-zinc-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <div className="flex items-start mb-4 group">
-                    <div className="w-1 h-full bg-gradient-to-b from-purple-500 to-pink-500 rounded-full absolute -ml-6 mt-1 h-[70px]"></div>
-                    <Calendar className="h-4 w-4 text-purple-400 mr-2 mt-1 flex-shrink-0 group-hover:text-purple-300 transition-colors" />
-                    <div>
-                      <p className="font-medium text-gray-300 group-hover:text-white transition-colors">
-                        2024 - 2025 <span className="text-emerald-400 font-semibold">(Concluído)</span>
-                      </p>
-                      <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
-                        Análise e Desenvolvimento de Sistemas
-                      </p>
-                      <p className="text-xs text-gray-500 italic">Ensino Superior de Tecnologia</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start group">
-                    <div className="w-1 h-full bg-gradient-to-b from-purple-500 to-pink-500 rounded-full absolute -ml-6 mt-1 h-[60px]"></div>
-                    <Calendar className="h-4 w-4 text-purple-400 mr-2 mt-1 flex-shrink-0 group-hover:text-purple-300 transition-colors" />
-                    <div>
-                      <p className="font-medium text-gray-300 group-hover:text-white transition-colors">2023 - 2024</p>
-                      <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
-                        Certificações & Cursos de Especialização em Redes
-                      </p>
-                      <p className="text-xs text-gray-500 italic">Fortinet Training, pfSense, CISCO CCNA</p>
-                    </div>
-                  </div>
+            {/* Education Card */}
+            <div className="rounded-2xl bg-zinc-950/75 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-7 shadow-xl">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400">
+                  <GraduationCap className="w-5 h-5" />
                 </div>
-              </CardContent>
-            </Card>
+                <h3 className="text-lg font-semibold text-white">Formação Acadêmica</h3>
+              </div>
 
-            <Card className="bg-gray-900/70 backdrop-blur-sm shadow-xl border-none hover:shadow-teal-500/10 transition-all">
-              <CardContent className="p-6">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gradient-to-br from-teal-500 to-emerald-500 p-2 rounded-full mr-4">
-                    <Briefcase className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-emerald-400">
-                    Experiência
-                  </h3>
-                </div>
-
-                <div className="ml-12">
-                  <div className="flex items-start mb-4 group">
-                    <div className="w-1 h-full bg-gradient-to-b from-teal-500 to-emerald-500 rounded-full absolute -ml-6 mt-1 h-[160px]"></div>
-                    <Calendar className="h-4 w-4 text-teal-400 mr-2 mt-1 flex-shrink-0 group-hover:text-teal-300 transition-colors" />
-                    <div>
-                      <p className="font-medium text-gray-300 group-hover:text-white transition-colors">
-                        2022 - Presente
-                      </p>
-                      <p className="text-sm text-gray-200 group-hover:text-white transition-colors font-semibold">
-                        Assistente de Informática (Reg. Carteira) / Técnico de TI & Redes
-                      </p>
-                      <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors leading-relaxed mt-1">
-                        Embora registrado oficialmente como Assistente de Informática, atuo como profissional de TI responsável por toda a infraestrutura de redes e servidores locais. Opero switches Aruba, firewalls FortiGate/pfSense, virtualização XCP-ng, Active Directory e VoIP Asterisk. Realizo a gestão diária de sistemas integrados (CPB, E-Class, SAD, SSE, AASI, CFE, APS) documentados no Obsidian.
-                      </p>
-                      <p className="text-[10px] text-teal-400 font-mono mt-1">ABC Associação Brasil Central</p>
+              <div className="space-y-5 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-violet-400/60 before:via-indigo-400/40 before:to-transparent">
+                {EDUCATION.map((edu) => (
+                  <div key={edu.title} className="pl-7 relative">
+                    <span className="w-3.5 h-3.5 rounded-full bg-zinc-950 border-2 border-violet-400 absolute left-0 top-1" />
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-xs font-mono text-violet-300 bg-violet-500/10 border border-violet-400/25 px-2 py-0.5 rounded">
+                        {edu.status}
+                      </span>
+                      <span className="text-xs font-mono text-zinc-400">{edu.institution}</span>
                     </div>
+                    <h4 className="text-sm sm:text-base font-semibold text-white">{edu.title}</h4>
+                    <p className="text-xs text-zinc-400 leading-relaxed mt-1">
+                      {edu.description}
+                    </p>
                   </div>
-
-                  <div className="flex items-start group">
-                    <div className="w-1 h-full bg-gradient-to-b from-teal-500 to-emerald-500 rounded-full absolute -ml-6 mt-1 h-[70px]"></div>
-                    <Calendar className="h-4 w-4 text-teal-400 mr-2 mt-1 flex-shrink-0 group-hover:text-teal-300 transition-colors" />
-                    <div>
-                      <p className="font-medium text-gray-300 group-hover:text-white transition-colors">2021 - Presente</p>
-                      <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
-                        Desenvolvedor Web & Mobile (Freelancer - Nível Júnior)
-                      </p>
-                      <p className="text-xs text-gray-500 italic">Projetos Pessoais & Soluções Customizadas</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                ))}
+              </div>
+            </div>
           </motion.div>
         </div>
 
+        {/* 4 Core Engineering Pillars */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8"
         >
-          <Card className="bg-gray-900/70 backdrop-blur-sm border-none shadow-lg transition-all duration-300 hover:shadow-blue-500/20 hover:translate-y-[-5px] group overflow-hidden">
-            <CardContent className="flex flex-col items-center justify-center p-5">
-              <div className="relative">
-                <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-full group-hover:bg-blue-500/30 transition-all"></div>
-                <Code className="h-8 w-8 text-blue-400 mb-3 relative z-10 group-hover:text-blue-300" />
+          {PILLARS.map((pillar) => {
+            const Icon = pillar.icon
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-2xl bg-zinc-950/75 border border-white/[0.08] hover:border-white/20 backdrop-blur-xl p-5 transition-all hover:-translate-y-1"
+              >
+                <div
+                  className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${pillar.glow}`}
+                >
+                  <Icon className={`w-5 h-5 ${pillar.color}`} />
+                </div>
+                <h3 className="text-sm font-semibold text-white mb-1.5">{pillar.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{pillar.desc}</p>
               </div>
-              <h3 className="text-center font-medium text-gray-300 group-hover:text-white">Software Dev</h3>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900/70 backdrop-blur-sm border-none shadow-lg transition-all duration-300 hover:shadow-green-500/20 hover:translate-y-[-5px] group overflow-hidden">
-            <CardContent className="flex flex-col items-center justify-center p-5">
-              <div className="relative">
-                <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full group-hover:bg-green-500/30 transition-all"></div>
-                <Network className="h-8 w-8 text-green-400 mb-3 relative z-10 group-hover:text-green-300" />
-              </div>
-              <h3 className="text-center font-medium text-gray-300 group-hover:text-white">Redes & Switches</h3>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900/70 backdrop-blur-sm border-none shadow-lg transition-all duration-300 hover:shadow-red-500/20 hover:translate-y-[-5px] group overflow-hidden">
-            <CardContent className="flex flex-col items-center justify-center p-5">
-              <div className="relative">
-                <div className="absolute inset-0 bg-red-500/20 blur-xl rounded-full group-hover:bg-red-500/30 transition-all"></div>
-                <Shield className="h-8 w-8 text-red-400 mb-3 relative z-10 group-hover:text-red-300" />
-              </div>
-              <h3 className="text-center font-medium text-gray-300 group-hover:text-white">Cibersegurança</h3>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gray-900/70 backdrop-blur-sm border-none shadow-lg transition-all duration-300 hover:shadow-amber-500/20 hover:translate-y-[-5px] group overflow-hidden">
-            <CardContent className="flex flex-col items-center justify-center p-5">
-              <div className="relative">
-                <div className="absolute inset-0 bg-amber-500/20 blur-xl rounded-full group-hover:bg-amber-500/30 transition-all"></div>
-                <Server className="h-8 w-8 text-amber-400 mb-3 relative z-10 group-hover:text-amber-300" />
-              </div>
-              <h3 className="text-center font-medium text-gray-300 group-hover:text-white">Servidores & Cloud</h3>
-            </CardContent>
-          </Card>
+            )
+          })}
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   )
 }
-
