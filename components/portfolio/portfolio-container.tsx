@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring } from "framer-motion"
 import { Box } from "lucide-react"
 import HeroThreeCore from "@/components/portfolio/hero-three-core"
 import BioSection from "@/components/portfolio/bio-section"
+import ArchitectureLensSection from "@/components/portfolio/architecture-lens-section"
 import ProjectsSection from "@/components/portfolio/projects-section"
 import SkillsGrid from "@/components/portfolio/skills-grid"
 import ContactForm from "@/components/portfolio/contact-form"
@@ -13,6 +14,7 @@ import { IMPACT_PILLARS, PROFILE } from "@/lib/portfolio-data"
 
 const MemoizedHeroThreeCore = memo(HeroThreeCore)
 const MemoizedBioSection = memo(BioSection)
+const MemoizedArchitectureLensSection = memo(ArchitectureLensSection)
 const MemoizedProjectsSection = memo(ProjectsSection)
 const MemoizedSkillsGrid = memo(SkillsGrid)
 const MemoizedContactForm = memo(ContactForm)
@@ -202,7 +204,10 @@ export default function PortfolioContainer() {
       {/* Gallery-Style Asymmetric Bento: Sobre Mim */}
       <MemoizedBioSection />
 
-      {/* Asymmetric 7/5 & 5/7 Bento Featured Projects + Searchable 24-Project Directory */}
+      {/* Subframe-Designed Recruiter Role Lens & Engineering Case Studies */}
+      <MemoizedArchitectureLensSection />
+
+      {/* Asymmetric 7/5 & 5/7 Bento Featured Projects + Searchable Directory */}
       <MemoizedProjectsSection />
 
       {/* 3-Domain Architectural Skills Section */}

@@ -9,6 +9,7 @@ import { PROFILE } from "@/lib/portfolio-data"
 const NAV_ITEMS = [
   { id: "home", label: "Início" },
   { id: "about", label: "Sobre" },
+  { id: "architecture", label: "Arquitetura" },
   { id: "projects", label: "Projetos" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contato" },

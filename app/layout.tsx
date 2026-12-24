@@ -57,12 +57,19 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/workspace-editorial.jpg",
-        width: 1280,
-        height: 720,
-        alt: "Wallison Araujo — Portfólio",
+        url: "/images/og-wallison-dev.png",
+        width: 1920,
+        height: 1080,
+        alt: "Wallison Araujo — Analista de Sistemas, Infraestrutura Zero-Trust & Segurança de IA",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
+    description:
+      "Analista de Sistemas, Infraestrutura Zero-Trust, Cloud e Segurança de IA. Arquiteturas em produção, stack técnica e Hub 3D em Three.js.",
+    images: ["/images/og-wallison-dev.png"],
   },
 }
 

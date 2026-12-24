@@ -9,6 +9,7 @@ export function Footer() {
   const footerLinks = [
     { name: "Início", href: "#home" },
     { name: "Sobre", href: "#about" },
+    { name: "Arquitetura", href: "#architecture" },
     { name: "Projetos", href: "#projects" },
     { name: "Skills", href: "#skills" },
     { name: "Contato", href: "#contact" },
@@ -65,6 +66,16 @@ export function Footer() {
                   className="text-[#EFBE74] hover:underline"
                 >
                   Hub 3D Interativo (Three.js) ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PROFILE.figjamArchitecture}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors"
+                >
+                  Diagrama de Arquitetura (FigJam) ↗
                 </a>
               </li>
               <li>

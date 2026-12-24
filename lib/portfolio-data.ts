@@ -27,6 +27,7 @@ export const PROFILE = {
   hub3d: "https://wallisonws.github.io/WallisonWS/?lang=pt",
   sponsors: "https://github.com/sponsors/WallisonWS",
   portfolioUrl: "https://wallison-dev.vercel.app/",
+  figjamArchitecture: "https://www.figma.com/board/NlL5sUniM8l7uDnPzbaCsk",
 } as const
 
 export const IMPACT_PILLARS = [
