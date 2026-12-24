@@ -2,7 +2,7 @@
 
 import { memo, useCallback } from "react"
 import { motion, useMotionValue, useSpring } from "framer-motion"
-import { Box } from "lucide-react"
+import { Box, FileText } from "lucide-react"
 import HeroThreeCore from "@/components/portfolio/hero-three-core"
 import BioSection from "@/components/portfolio/bio-section"
 import ArchitectureLensSection from "@/components/portfolio/architecture-lens-section"
@@ -10,6 +10,7 @@ import ProjectsSection from "@/components/portfolio/projects-section"
 import SkillsGrid from "@/components/portfolio/skills-grid"
 import ContactForm from "@/components/portfolio/contact-form"
 import ChatBot from "@/components/chat/chat-bot"
+import CommandPalette from "@/components/ui/command-palette"
 import { IMPACT_PILLARS, PROFILE } from "@/lib/portfolio-data"
 
 const MemoizedHeroThreeCore = memo(HeroThreeCore)
@@ -87,26 +88,46 @@ export default function PortfolioContainer() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#D3C4B4] max-w-2xl leading-[1.65]">
-                Analista de Sistemas atuando em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino vivência real na linha de frente de redes e servidores (FortiGate, pfSense, switches Aruba, VLANs, Active Directory, XCP-ng e Linux) com desenvolvimento em Python, TypeScript e Go — projetando sistemas confiáveis, seguros por padrão e aderentes à LGPD.
+                Analista de Sistemas em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino vivência real em redes e servidores corporativos com engenharia de software focada em segurança por padrão e conformidade com a LGPD.
               </p>
 
+              {/* High-Signal Scannable Stack Chips (Stitch UX Audit) */}
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  "Medicina Diagnóstica · LGPD",
+                  "FortiGate · pfSense · Aruba",
+                  "Active Directory · XCP-ng · Linux",
+                  "GCP · Azure · OWASP LLM",
+                  "Python · TypeScript · Go",
+                ].map((chip) => (
+                  <span
+                    key={chip}
+                    className="px-2.5 py-1 rounded-[2px] bg-[#0C0E12]/85 border border-[#4F4539] font-mono text-[11px] text-[#D3C4B4]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+
               {/* Primary & Secondary Architectural Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => scrollToSection("projects")}
+                  onClick={() => scrollToSection("architecture")}
                   className="inline-flex items-center justify-center gap-2 bg-[#EFBE74] text-[#432C00] px-6 py-3 rounded-[4px] font-mono text-xs font-semibold uppercase tracking-[0.08em] hover:bg-[#C89B54] transition-colors duration-150"
                 >
-                  Ver Projetos &amp; Arquitetura
+                  Ver Arquitetura &amp; Projetos
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("contact")}
+                <a
+                  href={PROFILE.cvPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-[#282A2E] text-[#E2E2E8] border border-[#4F4539] px-5 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
                 >
-                  Contato &amp; Oportunidades
-                </button>
+                  <FileText className="w-3.5 h-3.5 text-[#EFBE74]" />
+                  CV Executivo (PDF)
+                </a>
 
                 <a
                   href={PROFILE.hub3d}
@@ -232,6 +253,9 @@ export default function PortfolioContainer() {
           <MemoizedContactForm />
         </div>
       </section>
+
+      {/* Global Keyboard-First Command Palette (⌘K / Ctrl+K) */}
+      <CommandPalette />
 
       {/* Understated Option A Pill Gemini AI Assistant */}
       <MemoizedChatBot />

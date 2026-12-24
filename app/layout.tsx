@@ -73,6 +73,39 @@ export const metadata: Metadata = {
   },
 }
 
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Wallison Araujo",
+    alternateName: "@WallisonWS",
+    jobTitle: "Analista de Sistemas · Infraestrutura Zero-Trust & Segurança de IA",
+    url: "https://wallison-dev.vercel.app/",
+    email: "mailto:wallisonoficial85@gmail.com",
+    sameAs: [
+      "https://github.com/WallisonWS",
+      "https://www.linkedin.com/in/osintpaw/",
+      "https://wallisonws.github.io/WallisonWS/",
+    ],
+    knowsAbout: [
+      "Análise de Sistemas",
+      "Medicina Diagnóstica",
+      "LGPD",
+      "Zero-Trust Architecture",
+      "FortiGate",
+      "pfSense",
+      "Google Cloud IAM",
+      "Microsoft Azure",
+      "OWASP LLM Security",
+      "Python",
+      "TypeScript",
+      "Go",
+      "Three.js WebGL",
+    ],
+  },
+}
+
 interface RootLayoutProps {
   children: React.ReactNode
 }
@@ -85,6 +118,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={`dark ${alata.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <body className="bg-[#111317] text-[#E2E2E8] font-sans antialiased selection:bg-[#EFBE74] selection:text-[#432C00]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         <MainLayout>{children}</MainLayout>
       </body>
     </html>

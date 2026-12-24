@@ -126,6 +126,99 @@ export default function HeroThreeCore() {
     const cageLines = new THREE.LineSegments(cageEdges, cageMat)
     root.add(cageLines)
 
+    // Custom GLSL Fresnel Volumetric Brushed-Brass Aura Shell
+    const fresnelGeo = new THREE.IcosahedronGeometry(1.64, 3)
+    const fresnelMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uColorBrass: { value: new THREE.Color(0xefbe74) },
+        uColorSky: { value: new THREE.Color(0xa6c9fa) },
+      },
+      vertexShader: `
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+        varying vec3 vLocalPos;
+        void main() {
+          vLocalPos = position;
+          vec4 worldPos = modelMatrix * vec4(position, 1.0);
+          vNormalWorld = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - worldPos.xyz);
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColorBrass;
+        uniform vec3 uColorSky;
+        varying vec3 vNormalWorld;
+        varying vec3 vViewDir;
+        varying vec3 vLocalPos;
+        void main() {
+          float ndotv = clamp(dot(normalize(vNormalWorld), normalize(vViewDir)), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndotv, 2.8);
+          float contour = 0.72 + 0.28 * sin(vLocalPos.y * 22.0 - uTime * 1.4);
+          float mixFactor = smoothstep(-1.4, 1.4, vLocalPos.y + sin(uTime * 0.6) * 0.35);
+          vec3 col = mix(uColorBrass, uColorSky, mixFactor * 0.32);
+          float alpha = fresnel * contour * 0.34;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    })
+    const fresnelShell = new THREE.Mesh(fresnelGeo, fresnelMat)
+    root.add(fresnelShell)
+
+    // Custom GLSL Procedural Topographic Horizon Grid Plane
+    const gridGeo = new THREE.PlaneGeometry(11.5, 11.5, 42, 42)
+    const gridMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uColorBrass: { value: new THREE.Color(0xefbe74) },
+        uColorBorder: { value: new THREE.Color(0x4f4539) },
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        varying vec2 vUv;
+        varying float vElevation;
+        void main() {
+          vUv = uv;
+          vec3 pos = position;
+          float dist = length(pos.xy - uMouse * 2.2);
+          float wave = sin(pos.x * 0.9 + uTime * 0.75) * cos(pos.y * 0.9 - uTime * 0.55) * 0.14;
+          float mouseRipple = exp(-dist * 0.45) * 0.22;
+          pos.z += wave + mouseRipple;
+          vElevation = pos.z;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColorBrass;
+        uniform vec3 uColorBorder;
+        varying vec2 vUv;
+        varying float vElevation;
+        void main() {
+          vec2 cell = abs(fract(vUv * 18.0 - 0.5) - 0.5);
+          float line = smoothstep(0.038, 0.008, min(cell.x, cell.y));
+          float radialFade = 1.0 - smoothstep(0.12, 0.49, length(vUv - 0.5));
+          vec3 col = mix(uColorBorder, uColorBrass, clamp(vElevation * 2.2 + 0.35, 0.0, 1.0));
+          float alpha = line * radialFade * 0.34;
+          if (alpha < 0.01) discard;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    })
+    const topoFloor = new THREE.Mesh(gridGeo, gridMat)
+    topoFloor.rotation.x = -Math.PI * 0.44
+    topoFloor.position.set(0, -2.05, -0.6)
+    scene.add(topoFloor)
+
     // Precision machined brushed-brass & bronze gyroscope rings
     const ringMat1 = new THREE.MeshStandardMaterial({
       color: 0xc89b54,
@@ -163,6 +256,8 @@ export default function HeroThreeCore() {
       glassGeo,
       cageGeo,
       cageEdges,
+      fresnelGeo,
+      gridGeo,
       ring1Geo,
       ring2Geo,
     ]
@@ -170,6 +265,8 @@ export default function HeroThreeCore() {
       coreMat,
       glassMat,
       cageMat,
+      fresnelMat,
+      gridMat,
       ringMat1,
       ringMat2,
     ]
@@ -249,6 +346,7 @@ export default function HeroThreeCore() {
     const pointer = new THREE.Vector2()
     const tempVec = new THREE.Vector3()
     const targetScaleVec = new THREE.Vector3()
+    const mouseTargetVec2 = new THREE.Vector2()
 
     const updatePointer = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect()
@@ -363,6 +461,10 @@ export default function HeroThreeCore() {
       glassMesh.rotation.y = -t * 0.12
       glassMesh.rotation.z = t * 0.07
       cageLines.rotation.z = -t * 0.06
+      fresnelMat.uniforms.uTime.value = t
+      gridMat.uniforms.uTime.value = t
+      mouseTargetVec2.set(localMouseX, localMouseY)
+      gridMat.uniforms.uMouse.value.lerp(mouseTargetVec2, 0.08)
       ring1.rotation.z = t * 0.14
       ring2.rotation.z = -t * 0.1
 
@@ -424,9 +526,15 @@ export default function HeroThreeCore() {
               <RotateCcw className="w-3 h-3" />
             </button>
           )}
-          <div className="inline-flex bg-[#0C0E12] border border-[#4F4539] rounded-[2px] p-0.5">
+          <div
+            role="tablist"
+            aria-label="Alternar modo de visualização"
+            className="inline-flex bg-[#0C0E12] border border-[#4F4539] rounded-[2px] p-0.5"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === "3d"}
               onClick={() => setMode("3d")}
               className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors duration-150 ${
                 mode === "3d"
@@ -438,6 +546,8 @@ export default function HeroThreeCore() {
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === "console"}
               onClick={() => setMode("console")}
               className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors duration-150 ${
                 mode === "console"
@@ -468,7 +578,7 @@ export default function HeroThreeCore() {
                 ARQUITETURA INTERATIVA · ZERO-TRUST
               </span>
               <span className="font-mono text-[11px] text-[#EFBE74]">
-                WEBGL / MOUSE
+                GLSL SHADER / WEBGL
               </span>
             </div>
 

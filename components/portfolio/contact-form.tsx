@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { CheckCircle2, Copy, Check } from "lucide-react"
+import { CheckCircle2, Copy, Check, FileText } from "lucide-react"
 import { PROFILE } from "@/lib/portfolio-data"
 
 export default function ContactForm() {
@@ -99,6 +99,19 @@ export default function ContactForm() {
               {copied ? <Check className="w-3.5 h-3.5 text-[#EFBE74]" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
           </div>
+
+          <a
+            href={PROFILE.cvPdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between bg-[#1A1C20] border border-[#EFBE74]/70 hover:bg-[#282A2E] rounded-[4px] px-4 py-3 text-[#EFBE74] transition-colors"
+          >
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <FileText className="w-3.5 h-3.5" />
+              Baixar Currículo Executivo (PDF)
+            </span>
+            <span>A4 ↗</span>
+          </a>
 
           <a
             href={PROFILE.linkedin}

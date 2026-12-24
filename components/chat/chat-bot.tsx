@@ -38,6 +38,12 @@ export default function ChatBot() {
   }, [])
 
   useEffect(() => {
+    const onOpenChat = () => setIsOpen(true)
+    window.addEventListener("wallison:open-chat", onOpenChat)
+    return () => window.removeEventListener("wallison:open-chat", onOpenChat)
+  }, [])
+
+  useEffect(() => {
     if (isOpen) {
       if (messages.length > 1) {
         scrollToBottom()

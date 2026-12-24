@@ -1,9 +1,71 @@
 "use client"
 
 import { useState } from "react"
-import { ExternalLink, Layers } from "lucide-react"
+import { ExternalLink, Layers, Figma, Command } from "lucide-react"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
 import { PROFILE } from "@/lib/portfolio-data"
+
+interface PipelineStage {
+  id: string
+  step: string
+  badge: string
+  badgeTone: "sky" | "brass"
+  title: string
+  summary: string
+  stack: string
+  telemetry: string
+}
+
+const PIPELINE_STAGES: PipelineStage[] = [
+  {
+    id: "edge",
+    step: "01 · Borda",
+    badge: "ZERO-TRUST",
+    badgeTone: "sky",
+    title: "FortiGate & VLANs",
+    summary:
+      "Segmentação corporativa, VPN IPsec/SSL, inspeção de tráfego e isolamento entre redes clínicas e servidores.",
+    stack: "FORTIGATE · PFSENSE · ARUBA",
+    telemetry:
+      "Menor privilégio em borda de rede, isolamento lateral por VLANs e diagnóstico direto via CLI.",
+  },
+  {
+    id: "ops",
+    step: "02 · Operação",
+    badge: "SLA & LGPD",
+    badgeTone: "brass",
+    title: "Sistemas & SQL",
+    summary:
+      "Sustentação de sistemas diagnósticos, integridade relacional, Active Directory e virtualização XCP-ng/Linux.",
+    stack: "SQL · AD · XCP-NG · LINUX",
+    telemetry:
+      "Continuidade operacional em medicina diagnóstica com consistência de dados e governança LGPD.",
+  },
+  {
+    id: "ai-sec",
+    step: "03 · Defesa IA",
+    badge: "OWASP LLM",
+    badgeTone: "sky",
+    title: "Headroom & Aegis",
+    summary:
+      "Escudo contra Prompt Injection, cofre reversível PII/LGPD, compressão de tokens e cache CCR em SQLite WAL.",
+    stack: "PYTHON · MCP · GEMINI API",
+    telemetry:
+      "60–95% menos tokens em JSON/logs/RAG com sanitização pré-LLM e proteção de ferramentas MCP.",
+  },
+  {
+    id: "cloud-sre",
+    step: "04 · Cloud SRE",
+    badge: "SECOPS",
+    badgeTone: "brass",
+    title: "IAM & Supply Chain",
+    summary:
+      "Auditoria GCP/Azure/AWS com detecções Sentinel KQL, YARA-L 2.0, alertas SLO PromQL e scanner Google OSV.dev.",
+    stack: "GCP · AZURE · TERRAFORM",
+    telemetry:
+      "Detecção proativa de escalação de privilégios multi-cloud e rastreamento de CVEs em dependências.",
+  },
+]
 
 interface RoleLens {
   id: string
@@ -172,11 +234,107 @@ const ARCHITECTURE_CASES = [
 
 export default function ArchitectureLensSection() {
   const [activeLensId, setActiveLensId] = useState<string>(ROLE_LENSES[0].id)
+  const [activeStageId, setActiveStageId] = useState<string>(PIPELINE_STAGES[0].id)
   const activeLens = ROLE_LENSES.find((lens) => lens.id === activeLensId) || ROLE_LENSES[0]
+  const activeStage = PIPELINE_STAGES.find((s) => s.id === activeStageId) || PIPELINE_STAGES[0]
 
   return (
     <section id="architecture" className="border-b border-[#4F4539] relative">
       <div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20 space-y-14">
+        {/* Part 0: Interactive Live Zero-Trust Pipeline (Subframe Page 2) */}
+        <div className="space-y-6 border-b border-[#4F4539] pb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em] block">
+                Telemetria Interativa · Zero-Trust
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] tracking-tight">
+                Fluxo de Engenharia Ponta a Ponta
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("wallison:open-command-palette"))}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#0C0E12] border border-[#4F4539] hover:border-[#EFBE74] font-mono text-[11px] text-[#EFBE74] uppercase tracking-wider transition-colors"
+              >
+                <Command className="w-3 h-3" />
+                Atalho Rápido · Ctrl + K
+              </button>
+              <a
+                href={PROFILE.figmaDesignSystem}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] font-mono text-[11px] text-[#D3C4B4] hover:text-[#EFBE74] uppercase tracking-wider transition-colors"
+              >
+                <Figma className="w-3 h-3 text-[#EFBE74]" />
+                Design System (Figma) ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PIPELINE_STAGES.map((stage) => {
+              const active = stage.id === activeStage.id
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveStageId(stage.id)}
+                  className={`text-left flex flex-col justify-between gap-4 rounded-[4px] border p-5 transition-colors duration-150 ${
+                    active
+                      ? "bg-[#1E2024] border-[#EFBE74]"
+                      : "bg-[#0C0E12] border-[#4F4539] hover:border-[#EFBE74]/70"
+                  }`}
+                >
+                  <div className="w-full flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                    <span className={active ? "text-[#EFBE74] font-semibold" : "text-[#D3C4B4]"}>
+                      {stage.step}
+                    </span>
+                    <span className={stage.badgeTone === "sky" ? "text-[#A6C9FA]" : "text-[#EFBE74]"}>
+                      {stage.badge}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-xl font-normal text-[#E2E2E8] leading-snug">
+                      {stage.title}
+                    </h3>
+                    <p className="text-xs text-[#D3C4B4] leading-relaxed">{stage.summary}</p>
+                  </div>
+
+                  <span className="font-mono text-[10px] text-[#9B8F7F] uppercase tracking-wider pt-2 border-t border-[#4F4539]/60 w-full">
+                    {stage.stack}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Active Pipeline Stage Telemetry Strip */}
+          <div className="px-5 py-3.5 rounded-[4px] bg-[#0C0E12] border border-[#4F4539] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-[#EFBE74] animate-pulse shrink-0" />
+              <span className="font-mono text-[11px] text-[#EFBE74] uppercase tracking-wider shrink-0">
+                {activeStage.step}
+              </span>
+              <span className="text-sm text-[#E2E2E8] truncate sm:whitespace-normal">
+                {activeStage.telemetry}
+              </span>
+            </div>
+            <a
+              href={PROFILE.figjamArchitecture}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] text-[#A6C9FA] hover:underline uppercase tracking-wider shrink-0"
+            >
+              Ver Sequência &amp; Arquitetura no FigJam ↗
+            </a>
+          </div>
+        </div>
+
         {/* Part 1: Recruiter Role Lens (Designed in Subframe) */}
         <div className="space-y-8 border-b border-[#4F4539] pb-14">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

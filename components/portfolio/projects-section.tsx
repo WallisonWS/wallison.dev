@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { ExternalLink, Github, ArrowUpRight, Search } from "lucide-react"
+import { ExternalLink, Github, ArrowUpRight, Search, ChevronDown, ChevronUp } from "lucide-react"
 import { SpotlightCard } from "@/components/ui/spotlight-card"
 import {
   ALL_PROJECTS,
@@ -54,6 +54,7 @@ const CATEGORY_TABS: Array<{ id: "all" | ProjectCategory; label: string }> = [
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<"all" | ProjectCategory>("all")
   const [query, setQuery] = useState("")
+  const [showAllDirectory, setShowAllDirectory] = useState(false)
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -66,6 +67,10 @@ export default function ProjectsSection() {
       return haystack.includes(q)
     })
   }, [activeCategory, query])
+
+  const isFiltered = activeCategory !== "all" || query.trim().length > 0
+  const visibleProjects =
+    isFiltered || showAllDirectory ? filteredProjects : filteredProjects.slice(0, 9)
 
   return (
     <>
@@ -212,6 +217,7 @@ export default function ProjectsSection() {
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setActiveCategory(tab.id)}
                     className={`px-4 py-1.5 rounded-[4px] font-mono text-xs uppercase tracking-wider transition-colors duration-150 ${
                       active
@@ -231,53 +237,78 @@ export default function ProjectsSection() {
               Nenhum projeto encontrado para &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredProjects.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] rounded-[4px] p-4 flex flex-col justify-between gap-3 transition-colors duration-150"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 className="text-base font-semibold text-[#E2E2E8]">
-                        {item.title}
-                      </h3>
-                      <span className="font-mono text-[10px] text-[#EFBE74] uppercase">
-                        {item.demoUrl ? "LIVE" : "REPO"}
-                      </span>
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {visibleProjects.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] rounded-[4px] p-4 flex flex-col justify-between gap-3 transition-colors duration-150"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 className="text-base font-semibold text-[#E2E2E8]">
+                          {item.title}
+                        </h3>
+                        <span className="font-mono text-[10px] text-[#EFBE74] uppercase">
+                          {item.demoUrl ? "LIVE" : "REPO"}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#D3C4B4] leading-relaxed line-clamp-3">
+                        {item.summary}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#D3C4B4] leading-relaxed line-clamp-3">
-                      {item.summary}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#4F4539]/60 font-mono text-[11px]">
-                    {item.demoUrl ? (
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#4F4539]/60 font-mono text-[11px]">
+                      {item.demoUrl ? (
+                        <a
+                          href={item.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#EFBE74] hover:underline"
+                        >
+                          Abrir App
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <span className="text-[#9B8F7F]">CLI / Monorepo</span>
+                      )}
                       <a
-                        href={item.demoUrl}
+                        href={item.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#EFBE74] hover:underline"
+                        className="inline-flex items-center gap-1 text-[#D3C4B4] hover:text-[#E2E2E8] transition-colors"
                       >
-                        Abrir App
-                        <ArrowUpRight className="w-3 h-3" />
+                        <Github className="w-3 h-3" />
+                        GitHub
                       </a>
-                    ) : (
-                      <span className="text-[#9B8F7F]">CLI / Monorepo</span>
-                    )}
-                    <a
-                      href={item.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#D3C4B4] hover:text-[#E2E2E8] transition-colors"
-                    >
-                      <Github className="w-3 h-3" />
-                      GitHub
-                    </a>
+                    </div>
                   </div>
+                ))}
+              </div>
+
+              {!isFiltered && filteredProjects.length > 9 && (
+                <div className="mt-6 flex justify-center">
+                  <button
+                    type="button"
+                    aria-expanded={showAllDirectory}
+                    onClick={() => setShowAllDirectory((prev) => !prev)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] text-[#E2E2E8] hover:text-[#EFBE74] font-mono text-xs uppercase tracking-wider transition-colors duration-150"
+                  >
+                    {showAllDirectory ? (
+                      <>
+                        Recolher diretório
+                        <ChevronUp className="w-3.5 h-3.5 text-[#EFBE74]" />
+                      </>
+                    ) : (
+                      <>
+                        Expandir diretório completo
+                        <ChevronDown className="w-3.5 h-3.5 text-[#EFBE74]" />
+                      </>
+                    )}
+                  </button>
                 </div>
-              ))}
-            </div>
+              )}
+            </>
           )}
 
           {/* Cross-link Banner to Full-Screen 3D Hub */}

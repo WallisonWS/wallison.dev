@@ -28,6 +28,8 @@ export const PROFILE = {
   sponsors: "https://github.com/sponsors/WallisonWS",
   portfolioUrl: "https://wallison-dev.vercel.app/",
   figjamArchitecture: "https://www.figma.com/board/NlL5sUniM8l7uDnPzbaCsk",
+  figmaDesignSystem: "https://www.figma.com/design/fK7Olb36TC007IOENNnyn7",
+  cvPdfUrl: "/Wallison-Araujo-CV.pdf",
 } as const
 
 export const IMPACT_PILLARS = [

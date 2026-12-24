@@ -70,12 +70,32 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={PROFILE.cvPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#EFBE74] hover:underline"
+                >
+                  Currículo Executivo (PDF) ↗
+                </a>
+              </li>
+              <li>
+                <a
                   href={PROFILE.figjamArchitecture}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors"
                 >
-                  Diagrama de Arquitetura (FigJam) ↗
+                  Diagramas Arquitetura &amp; Sequência (FigJam) ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PROFILE.figmaDesignSystem}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors"
+                >
+                  Design System &amp; Tokens (Figma) ↗
                 </a>
               </li>
               <li>
