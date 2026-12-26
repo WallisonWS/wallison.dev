@@ -148,7 +148,7 @@ export default function PortfolioContainer() {
                   rel="noopener noreferrer"
                   className="text-[#EFBE74] hover:underline"
                 >
-                  LinkedIn ↗
+                  LinkedIn — conectar ↗
                 </a>
                 <a
                   href={PROFILE.github}

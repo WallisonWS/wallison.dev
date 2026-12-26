@@ -142,7 +142,7 @@ export default function CommandPalette() {
         title: "Abrir perfil no LinkedIn",
         badge: "LINKEDIN ↗",
         badgeTone: "stone",
-        keywords: "linkedin perfil osintpaw carreira",
+        keywords: "linkedin perfil wallisonws carreira",
         icon: "linkedin",
         action: () => openUrl(PROFILE.linkedin),
       },

@@ -226,7 +226,7 @@ export default function Portfolio() {
             />
 
             <SocialButton
-              href="https://linkedin.com/in/wallisonaraujo"
+              href="https://www.linkedin.com/in/wallisonws/"
               icon={Linkedin}
               bgColor="bg-[#0a66c2] hover:bg-[#004182] transition-colors"
             />
