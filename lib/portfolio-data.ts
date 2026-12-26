@@ -69,7 +69,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     accent: "#38bdf8",
     featured: true,
     summary:
-      "Compressor de contexto LLM sem dependências que reduz 60–95% dos tokens em JSON, logs e RAG, integrando escudo Stage-0 OWASP contra Prompt Injection, cofre reversível LGPD/PII, CCR em SQLite WAL e servidor MCP standalone.",
+      "Problema: prompt grande custa caro e pode vazar dado pessoal. Solução: compressor de contexto LLM sem dependências que reduz 60–95% dos tokens em JSON, logs e RAG, integrando escudo Stage-0 OWASP contra Prompt Injection, cofre reversível LGPD/PII, CCR em SQLite WAL e servidor MCP standalone.",
     tags: ["60–95% Menos Tokens", "SQLite WAL CCR", "MCP Server", "Gemini & Azure AI"],
     demoUrl: "https://wallisonws.github.io/headroom-shield/",
     repoUrl: "https://github.com/WallisonWS/headroom-shield",
@@ -83,7 +83,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     accent: "#60a5fa",
     featured: true,
     summary:
-      "Auditor IAM multi-cloud para Google Cloud (GCP), Microsoft Azure (Entra/RBAC) e AWS que identifica escalação de privilégios e exporta detecções prontas em Microsoft Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep e Terraform.",
+      "Problema: permissão demais em cloud vira risco. Solução: auditor IAM multi-cloud para Google Cloud (GCP), Microsoft Azure (Entra/RBAC) e AWS que identifica escalação de privilégios e exporta detecções prontas em Microsoft Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep e Terraform.",
     tags: ["GCP IAM", "Microsoft Azure", "Sentinel KQL & YARA-L", "Bicep & Terraform"],
     demoUrl: "https://wallisonws.github.io/cloud-iam-zero-trust/",
     repoUrl: "https://github.com/WallisonWS/cloud-iam-zero-trust",
@@ -97,7 +97,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     accent: "#c084fc",
     featured: true,
     summary:
-      "Firewall OWASP Top 10 para LLMs integrado a um cofre reversível local para mascaramento de dados pessoais (LGPD/PII) antes de enviar prompts ao Google Gemini, Vertex AI e fluxos de agentes autônomos.",
+      "Problema: prompt pode injetar instrução e expor dado pessoal. Solução: firewall OWASP Top 10 para LLMs integrado a um cofre reversível local para mascaramento de dados pessoais (LGPD/PII) antes de enviar prompts ao Google Gemini, Vertex AI e fluxos de agentes autônomos.",
     tags: ["OWASP LLM Top 10", "Cofre LGPD/PII", "Python & JS SDK", "Zero Upload"],
     demoUrl: "https://wallisonws.github.io/aegis-llm-guard/",
     repoUrl: "https://github.com/WallisonWS/aegis-llm-guard",
@@ -111,7 +111,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     accent: "#34d399",
     featured: true,
     summary:
-      "Calculadora de alertas SLO multi-window / multi-burn-rate no padrão Google SRE (PromQL) combinada a um scanner em tempo real de vulnerabilidades supply-chain na API oficial Google OSV.dev para npm, PyPI, Go e Flutter.",
+      "Problema: alerta demais esconde o incidente real. Solução: calculadora de alertas SLO multi-window / multi-burn-rate no padrão Google SRE (PromQL) combinada a um scanner em tempo real de vulnerabilidades supply-chain na API oficial Google OSV.dev para npm, PyPI, Go e Flutter.",
     tags: ["Google SRE SLO", "PromQL", "OSV.dev API", "Supply-Chain Sec"],
     demoUrl: "https://wallisonws.github.io/sre-osv-sentinel/",
     repoUrl: "https://github.com/WallisonWS/sre-osv-sentinel",
