@@ -13,7 +13,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Olá! Sou o assistente do portfólio de Wallison Araujo (@WallisonWS), integrado ao Google AI Studio (Gemini). Posso resumir a experiência dele em Análise de Sistemas, infraestrutura Zero-Trust, Cloud, Segurança de IA e projetos técnicos. O que você gostaria de consultar?",
+      "Olá. Posso resumir a experiência do Wallison em análise de sistemas, governança de TI, banco de dados, segurança e projetos. O que você quer saber?",
   },
 ]
 
