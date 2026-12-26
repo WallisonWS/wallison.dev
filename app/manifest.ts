@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Wallison Araujo (@WallisonWS) — Sistemas, Infraestrutura & Segurança",
+    name: "Wallison Araujo (@WallisonWS) — Analista de Sistemas | Governança de TI",
     short_name: "Wallison.dev",
     description:
       "Portfólio de Wallison Araujo: Analista de Sistemas em medicina diagnóstica, infraestrutura Zero-Trust, Cloud IAM e Segurança de IA.",

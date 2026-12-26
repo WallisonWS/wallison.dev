@@ -408,22 +408,22 @@ export const SKILL_CATEGORIES = [
     items: [
       {
         name: "OWASP LLM & AI Sec",
-        level: "Especialidade",
+        level: "Foco atual",
         detail: "Defesa contra Prompt Injection, MCP Tool-Poisoning, RAG sanitization e cofres reversíveis LGPD/PII.",
       },
       {
         name: "Google Cloud & Gemini",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "GCP IAM Zero-Trust, SecOps YARA-L 2.0, Google AI Studio / Gemini API e padrões Google SRE SLO.",
       },
       {
         name: "Microsoft Azure & Entra",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Auditoria Azure RBAC/Entra ID, detecções Microsoft Sentinel KQL, Bicep e identidade corporativa.",
       },
       {
         name: "Docker, K8s & Terraform",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Hardening CIS de containers, Kubernetes NetworkPolicy, Pod Security Standards e Infraestrutura como Código.",
       },
     ],
@@ -435,22 +435,22 @@ export const SKILL_CATEGORIES = [
     items: [
       {
         name: "FortiGate & pfSense",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Políticas Zero-Trust, SD-WAN, SSL-VPN/IPsec, Web Filter, pfBlockerNG, sniffer e diagnóstico CLI.",
       },
       {
         name: "Switches Aruba & UniFi",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Segmentação VLAN, LACP, Spanning-Tree, Wi-Fi corporativo isolado e mapeamento seguro de SSIDs.",
       },
       {
         name: "Linux, FreeBSD & XCP-ng",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Administração de servidores Debian/Ubuntu/FreeBSD, hipervisores XCP-ng, snapshots e alta disponibilidade.",
       },
       {
         name: "Active Directory & VoIP",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Domain Controllers, GPOs, auditoria AD via PowerShell, Asterisk SIP e documentação viva no Obsidian.",
       },
     ],
@@ -462,22 +462,22 @@ export const SKILL_CATEGORIES = [
     items: [
       {
         name: "Python & Go",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "CLIs zero-dependency, automação NetDevOps (SSH/APIs), servidores MCP, scanners SAST e agentes RMM.",
       },
       {
         name: "TypeScript, React & Next.js",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Aplicações web modernas, WebCrypto, WebGL/Three.js interativo e estúdios browser-native local-first.",
       },
       {
         name: "SQL, SQLite WAL & BI",
-        level: "Avançado",
+        level: "Experiência prática",
         detail: "Modelagem relacional, consultas analíticas, SQLite WAL CCR, engines SQL client-side e dashboards KPI/Pivot.",
       },
       {
         name: "PowerShell, Git & Flutter",
-        level: "Intermediário / Avançado",
+        level: "Uso no trabalho",
         detail: "Automação Windows/AD, workflows CI/CD GitHub Actions, recuperação Git e apps multiplataforma em Flutter.",
       },
     ],

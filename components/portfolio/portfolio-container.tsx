@@ -116,7 +116,7 @@ export default function PortfolioContainer() {
                   onClick={() => scrollToSection("architecture")}
                   className="inline-flex items-center justify-center gap-2 bg-[#EFBE74] text-[#432C00] px-6 py-3 rounded-[4px] font-mono text-xs font-semibold uppercase tracking-[0.08em] hover:bg-[#C89B54] transition-colors duration-150"
                 >
-                  Ver Arquitetura &amp; Projetos
+                  Ver experiência e projetos
                 </button>
 
                 <a
@@ -126,7 +126,7 @@ export default function PortfolioContainer() {
                   className="inline-flex items-center justify-center gap-2 bg-[#282A2E] text-[#E2E2E8] border border-[#4F4539] px-5 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#EFBE74]" />
-                  CV Executivo (PDF)
+                  Baixar currículo (PDF)
                 </a>
 
                 <a

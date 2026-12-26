@@ -26,9 +26,9 @@ const sourceCodePro = Source_Code_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wallison-dev.vercel.app"),
-  title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
+  title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
   description:
-    "Wallison Araujo (@WallisonWS): Analista de Sistemas em medicina diagnóstica com base prática em infraestrutura Zero-Trust, Cloud (GCP/Azure), Segurança de IA e engenharia de software.",
+    "Wallison Araujo (@WallisonWS): Analista de sistemas em medicina diagnóstica. Governança de TI, processos, banco de dados/SQL, segurança da informação e integrações.",
   keywords: [
     "Wallison Araujo",
     "WallisonWS",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Wallison Araujo", url: "https://github.com/WallisonWS" }],
   creator: "Wallison Araujo",
   openGraph: {
-    title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
+    title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
     description:
-      "Analista de Sistemas, Infraestrutura Zero-Trust, Cloud e Segurança de IA. Arquiteturas em produção, stack técnica e Hub 3D em Three.js.",
+      "Governança de TI, processos, banco de dados/SQL e segurança da informação. Experiência, projetos e contato.",
     url: "https://wallison-dev.vercel.app/",
     siteName: "Wallison.dev",
     locale: "pt_BR",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wallison Araujo (@WallisonWS) | Sistemas, Infraestrutura & Segurança",
+    title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
     description:
-      "Analista de Sistemas, Infraestrutura Zero-Trust, Cloud e Segurança de IA. Arquiteturas em produção, stack técnica e Hub 3D em Three.js.",
+      "Governança de TI, processos, banco de dados/SQL e segurança da informação. Experiência, projetos e contato.",
     images: ["/images/og-wallison-dev.png"],
   },
 }
