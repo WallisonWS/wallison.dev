@@ -29,9 +29,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-[#D3C4B4] leading-relaxed max-w-md">
-              Analista de Sistemas no Brasil com base sólida em redes corporativas,
-              segurança Zero-Trust e desenvolvimento. Engenharia aplicada a ambientes
-              críticos, cloud, dados e segurança de IA.
+              Analista de sistemas em medicina diagnóstica. Governança de TI, processos, banco de dados e segurança da informação.
             </p>
           </div>
 
@@ -55,7 +53,7 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#EFBE74] mb-4">
-              Ecossistema &amp; Contato
+              Contato
             </h4>
             <ul className="space-y-2.5 font-mono text-xs">
               <li>
@@ -65,7 +63,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#EFBE74] hover:underline"
                 >
-                  Hub 3D Interativo (Three.js) ↗
+                  Projetos em 3D (extra) ↗
                 </a>
               </li>
               <li>
@@ -75,7 +73,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#EFBE74] hover:underline"
                 >
-                  Currículo Executivo (PDF) ↗
+                  Currículo (PDF) ↗
                 </a>
               </li>
               <li>
@@ -132,7 +130,7 @@ export function Footer() {
 
         <div className="border-t border-[#4F4539]/70 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#9B8F7F] font-mono">
           <p>© {currentYear} {PROFILE.name} ({PROFILE.handle}).</p>
-          <p>Next.js · Three.js WebGL · Gemini AI</p>
+          <p>Goiânia/GO · Brasil</p>
         </div>
       </div>
     </footer>

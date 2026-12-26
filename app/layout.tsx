@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         url: "/images/og-wallison-dev.png",
         width: 1920,
         height: 1080,
-        alt: "Wallison Araujo — Analista de Sistemas, Infraestrutura Zero-Trust & Segurança de IA",
+        alt: "Wallison Pereira — Analista de Sistemas, Governança de TI e Banco de Dados",
       },
     ],
   },
