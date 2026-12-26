@@ -83,7 +83,7 @@ export default function PortfolioContainer() {
                 Analista de Sistemas | Governança de TI | Processos e Segurança da Informação
               </span>
 
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-[64px] font-normal text-[#E2E2E8] leading-[1.06] tracking-[-0.025em] text-balance">
+              <img src="https://avatars.githubusercontent.com/u/96703422?v=4" alt="Foto de Wallison Pereira" className="w-20 h-20 rounded-full border border-[#EFBE74] object-cover" /><h1 className="font-display text-5xl sm:text-6xl xl:text-[64px] font-normal text-[#E2E2E8] leading-[1.06] tracking-[-0.025em] text-balance">
                 {PROFILE.name}
               </h1>
 
@@ -136,7 +136,7 @@ export default function PortfolioContainer() {
                   className="inline-flex items-center justify-center gap-2 bg-[#1A1C20] text-[#D3C4B4] border border-[#4F4539] px-4 py-3 rounded-[4px] font-mono text-xs font-medium uppercase tracking-[0.08em] hover:border-[#EFBE74] hover:text-[#EFBE74] transition-colors duration-150"
                 >
                   <Box className="w-4 h-4 text-[#EFBE74]" />
-                  Hub 3D ↗
+                  Projetos em 3D (extra) ↗
                 </a>
               </div>
 
@@ -223,6 +223,11 @@ export default function PortfolioContainer() {
       </section>
 
       {/* Gallery-Style Asymmetric Bento: Sobre Mim */}
+      <section className="border-b border-[#4F4539]"><div className="max-w-[1344px] mx-auto px-4 sm:px-8 lg:px-12 py-12 grid md:grid-cols-3 gap-8">
+        <div><h2 className="font-display text-2xl text-[#E2E2E8]">Certificações</h2><ul className="mt-3 space-y-2 text-sm text-[#D3C4B4]"><li>Fortinet NSE 1, 2 e 3</li><li><a className="text-[#EFBE74] hover:underline" href="https://www.skills.google/public_profiles/6b466735-26ac-4375-a482-0f04854428bb" target="_blank" rel="noopener noreferrer">Google Skills — perfil público ↗</a></li><li>Gemini Agent Ready</li><li>Preparação Cisco CCNA</li></ul></div>
+        <div><h2 className="font-display text-2xl text-[#E2E2E8]">English summary</h2><p className="mt-3 text-sm leading-relaxed text-[#D3C4B4]">Systems Analyst working in diagnostic medicine in Brazil. I focus on IT governance, processes, SQL databases, information security and integrations, with a background in corporate networks and infrastructure.</p></div>
+        <div><h2 className="font-display text-2xl text-[#E2E2E8]">Contato direto</h2><p className="mt-3 text-sm text-[#D3C4B4]">Prefere falar pelo LinkedIn?</p><a className="inline-block mt-3 text-[#EFBE74] hover:underline" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">Conectar no LinkedIn ↗</a></div>
+      </div></section>
       <MemoizedBioSection />
 
       {/* Subframe-Designed Recruiter Role Lens & Engineering Case Studies */}
