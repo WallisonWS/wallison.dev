@@ -20,7 +20,7 @@ export default function BioSection() {
 
             <div className="space-y-4 text-[15px] text-[#D3C4B4] leading-[1.65]">
               <p>
-                Sou <strong className="text-[#E2E2E8] font-semibold">Wallison Araujo</strong>, Analista
+                Sou <strong className="text-[#E2E2E8] font-semibold">Wallison Pereira</strong>, Analista
                 de Sistemas com origem prática na operação de redes e servidores corporativos. Comecei em infraestrutura, trabalhando com firewalls
                 FortiGate e pfSense, switches Aruba, segmentação VLAN, Active Directory e clusters XCP-ng.
               </p>

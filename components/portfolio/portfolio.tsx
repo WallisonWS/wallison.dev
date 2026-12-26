@@ -201,7 +201,7 @@ export default function Portfolio() {
             transition={{ duration: 0.8 }}
             className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
           >
-            Wallison Araujo
+            Wallison Pereira
           </motion.h1>
 
           <motion.p

@@ -9,7 +9,7 @@ interface ChatHistoryItem {
 
 const SYSTEM_INSTRUCTION = `Você é o assistente de IA oficial do portfólio de ${PROFILE.name} (${PROFILE.handle}), alimentado pelo Google AI Studio (Gemini).
 
-Perfil real e atualizado de Wallison Araujo:
+Perfil real e atualizado de Wallison Pereira:
 - Cargo atual: Analista de Sistemas na área de saúde / medicina diagnóstica no Brasil.
 - Formação acadêmica: Graduado em Análise e Desenvolvimento de Sistemas (ADS) e cursando Engenharia de Software.
 - Raízes em Infraestrutura & Zero-Trust: Ampla experiência prática com redes e servidores corporativos: firewalls FortiGate (Zero-Trust, SD-WAN, SSL-VPN) e pfSense, switches Aruba, segmentação de VLANs, Active Directory, redes Wi-Fi UniFi, virtualização XCP-ng, servidores Linux/FreeBSD, VoIP Asterisk e documentação centralizada no Obsidian.
@@ -135,13 +135,13 @@ function buildSmartFallbackReply(message: string): string {
     q.includes("cargo")
   ) {
     return (
-      `Wallison Araujo (@WallisonWS) é Analista de Sistemas atuando no setor de saúde e medicina diagnóstica no Brasil. É formado em Análise e Desenvolvimento de Sistemas (ADS) e está cursando Engenharia de Software.\n\n` +
+      `Wallison Pereira (@WallisonWS) é Analista de Sistemas atuando no setor de saúde e medicina diagnóstica no Brasil. É formado em Análise e Desenvolvimento de Sistemas (ADS) e está cursando Engenharia de Software.\n\n` +
       `Sua trajetória começou em infraestrutura de TI, com firewalls FortiGate e pfSense, switches Aruba, VLANs, Active Directory e servidores virtualizados — o que traz visão completa de disponibilidade, segurança por padrão e conformidade com a LGPD.`
     )
   }
 
   return (
-    `Olá! Sou o assistente do portfólio de Wallison Araujo (@WallisonWS) — Analista de Sistemas em medicina diagnóstica, com base prática em Infraestrutura Zero-Trust, Cloud (GCP/Azure) e Segurança de IA.\n\n` +
+    `Olá! Sou o assistente do portfólio de Wallison Pereira (@WallisonWS) — Analista de Sistemas em medicina diagnóstica, com base prática em Infraestrutura Zero-Trust, Cloud (GCP/Azure) e Segurança de IA.\n\n` +
     `Posso detalhar o diferencial técnico dele, experiência em produção, stack (Python, TypeScript, Go, FortiGate, GCP, Azure) ou canais de contato (${PROFILE.email}). O que você gostaria de consultar?`
   )
 }

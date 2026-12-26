@@ -26,11 +26,11 @@ const sourceCodePro = Source_Code_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wallison-dev.vercel.app"),
-  title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
+  title: "Wallison Pereira (@WallisonWS) | Analista de Sistemas | Governança de TI",
   description:
-    "Wallison Araujo (@WallisonWS): Analista de sistemas em medicina diagnóstica. Governança de TI, processos, banco de dados/SQL, segurança da informação e integrações.",
+    "Wallison Pereira (@WallisonWS): Analista de sistemas em medicina diagnóstica. Governança de TI, processos, banco de dados/SQL, segurança da informação e integrações.",
   keywords: [
-    "Wallison Araujo",
+    "Wallison Pereira",
     "WallisonWS",
     "Analista de Sistemas",
     "Segurança de IA",
@@ -45,10 +45,10 @@ export const metadata: Metadata = {
     "Gemini",
     "Open Source",
   ],
-  authors: [{ name: "Wallison Araujo", url: "https://github.com/WallisonWS" }],
-  creator: "Wallison Araujo",
+  authors: [{ name: "Wallison Pereira", url: "https://github.com/WallisonWS" }],
+  creator: "Wallison Pereira",
   openGraph: {
-    title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
+    title: "Wallison Pereira (@WallisonWS) | Analista de Sistemas | Governança de TI",
     description:
       "Governança de TI, processos, banco de dados/SQL e segurança da informação. Experiência, projetos e contato.",
     url: "https://wallison-dev.vercel.app/",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wallison Araujo (@WallisonWS) | Analista de Sistemas | Governança de TI",
+    title: "Wallison Pereira (@WallisonWS) | Analista de Sistemas | Governança de TI",
     description:
       "Governança de TI, processos, banco de dados/SQL e segurança da informação. Experiência, projetos e contato.",
     images: ["/images/og-wallison-dev.png"],
@@ -78,7 +78,7 @@ const PERSON_JSON_LD = {
   "@type": "ProfilePage",
   mainEntity: {
     "@type": "Person",
-    name: "Wallison Araujo",
+    name: "Wallison Pereira",
     alternateName: "@WallisonWS",
     jobTitle: "Analista de Sistemas | Governança de TI | Banco de Dados e SQL",
     url: "https://wallison-dev.vercel.app/",

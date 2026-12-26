@@ -75,7 +75,7 @@ export default function CyberHologram() {
       ]
     } else if (lower === "status") {
       response = [
-        "> Wallison Araujo (@WallisonWS)",
+        "> Wallison Pereira (@WallisonWS)",
         "> Analista de Sistemas · Medicina Diagnóstica · Brasil",
         "> Formação: ADS (Graduado) + Pós Eng. de Software",
       ]

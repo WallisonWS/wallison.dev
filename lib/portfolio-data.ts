@@ -15,7 +15,7 @@ export interface PortfolioProject {
 }
 
 export const PROFILE = {
-  name: "Wallison Araujo",
+  name: "Wallison Pereira",
   handle: "@WallisonWS",
   role: "Analista de Sistemas | Governança de TI | Banco de Dados e SQL",
   shortBio:
