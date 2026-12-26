@@ -113,7 +113,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-[#D3C4B4] hover:text-[#EFBE74] transition-colors"
                 >
-                  linkedin.com/in/osintpaw ↗
+                  linkedin.com/in/wallisonws ↗
                 </a>
               </li>
               <li>

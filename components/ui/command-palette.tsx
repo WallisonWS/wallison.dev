@@ -139,7 +139,7 @@ export default function CommandPalette() {
       {
         id: "open-linkedin",
         group: "recruiter",
-        title: "Abrir perfil no LinkedIn (osintpaw)",
+        title: "Abrir perfil no LinkedIn",
         badge: "LINKEDIN ↗",
         badgeTone: "stone",
         keywords: "linkedin perfil osintpaw carreira",

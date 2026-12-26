@@ -119,7 +119,7 @@ export default function ContactForm() {
             rel="noopener noreferrer"
             className="bg-[#1E2024] border border-[#4F4539] hover:border-[#EFBE74] rounded-[4px] px-4 py-3 text-[#D3C4B4] hover:text-[#EFBE74] transition-colors"
           >
-            linkedin.com/in/osintpaw ↗
+            linkedin.com/in/wallisonws ↗
           </a>
 
           <a

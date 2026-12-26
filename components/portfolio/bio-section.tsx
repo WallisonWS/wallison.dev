@@ -15,21 +15,19 @@ export default function BioSection() {
             </span>
 
             <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#E2E2E8] leading-[1.16] tracking-tight text-balance">
-              Da infraestrutura crítica à engenharia de software segura.
+              Infraestrutura, sistemas e processo trabalhando juntos.
             </h2>
 
             <div className="space-y-4 text-[15px] text-[#D3C4B4] leading-[1.65]">
               <p>
                 Sou <strong className="text-[#E2E2E8] font-semibold">Wallison Araujo</strong>, Analista
-                de Sistemas com origem prática na operação de redes e servidores corporativos. Antes de
-                focar em arquitetura de sistemas e desenvolvimento, atuei diretamente com firewalls
+                de Sistemas com origem prática na operação de redes e servidores corporativos. Comecei em infraestrutura, trabalhando com firewalls
                 FortiGate e pfSense, switches Aruba, segmentação VLAN, Active Directory e clusters XCP-ng.
               </p>
               <p>
-                Hoje trabalho em <strong className="text-[#E2E2E8] font-semibold">medicina diagnóstica</strong>{" "}
-                no Brasil — um ambiente onde disponibilidade, integridade dos dados e conformidade com a{" "}
-                <strong className="text-[#E2E2E8] font-semibold">LGPD</strong> são inegociáveis. Essa
-                vivência ponta a ponta permite alinhar infraestrutura, segurança e código na mesma direção.
+                Hoje trabalho com sistemas em <strong className="text-[#E2E2E8] font-semibold">medicina diagnóstica</strong>{" "}
+                no Brasil — onde disponibilidade, dado correto e cuidado com a{" "}
+                <strong className="text-[#E2E2E8] font-semibold">LGPD</strong> fazem diferença no atendimento. Essa trajetória me ajuda a enxergar o sistema inteiro: processo, rede, banco de dados e segurança.
               </p>
             </div>
 
@@ -130,12 +128,10 @@ export default function BioSection() {
                       Como eu projeto sistemas
                     </span>
                     <h4 className="font-display text-xl text-[#E2E2E8] mt-1">
-                      Segurança por padrão, privacidade real e código auditável.
+                      Menos improviso, mais processo claro.
                     </h4>
                     <p className="text-sm text-[#D3C4B4] leading-relaxed mt-2">
-                      Em ambientes corporativos e regulados, menos superfície de ataque significa menos
-                      risco. Priorizo arquiteturas local-first, baixo acoplamento e conformidade com a
-                      LGPD desde o desenho inicial — sem expor logs, planilhas ou políticas a terceiros.
+                      Gosto de deixar o caminho registrado: quem acessa, o que mudou e onde o dado passa. Isso reduz retrabalho, facilita auditoria e protege informação sensível sem travar a operação.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2 font-mono text-[11px] text-[#D3C4B4]">

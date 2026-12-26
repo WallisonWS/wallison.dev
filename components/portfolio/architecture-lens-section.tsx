@@ -125,7 +125,7 @@ const ROLE_LENSES: RoleLens[] = [
     eyebrow: "Operação de Redes & Servidores",
     headline: "Segmentação corporativa, hardening e disponibilidade previsível",
     summary:
-      "Base construída na linha de frente de TI corporativa sustentando firewalls FortiGate e pfSense, switches Aruba, VLANs, Active Directory, redes Wi-Fi UniFi, virtualização XCP-ng e servidores Linux/FreeBSD.",
+      "Experiência com firewalls FortiGate e pfSense, switches Aruba, VLANs, Active Directory, redes Wi-Fi UniFi, virtualização XCP-ng e servidores Linux/FreeBSD.",
     tags: [
       { label: "FortiGate & pfSense", tone: "brass" },
       { label: "Aruba · VLANs · AD", tone: "stone" },

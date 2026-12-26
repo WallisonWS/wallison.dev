@@ -80,12 +80,12 @@ const PERSON_JSON_LD = {
     "@type": "Person",
     name: "Wallison Araujo",
     alternateName: "@WallisonWS",
-    jobTitle: "Analista de Sistemas · Infraestrutura Zero-Trust & Segurança de IA",
+    jobTitle: "Analista de Sistemas | Governança de TI | Banco de Dados e SQL",
     url: "https://wallison-dev.vercel.app/",
     email: "mailto:wallisonoficial85@gmail.com",
     sameAs: [
       "https://github.com/WallisonWS",
-      "https://www.linkedin.com/in/osintpaw/",
+      "https://www.linkedin.com/in/wallisonws/",
       "https://wallisonws.github.io/WallisonWS/",
     ],
     knowsAbout: [

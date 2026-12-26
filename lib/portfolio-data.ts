@@ -17,13 +17,13 @@ export interface PortfolioProject {
 export const PROFILE = {
   name: "Wallison Araujo",
   handle: "@WallisonWS",
-  role: "Analista de Sistemas · Infraestrutura Zero-Trust & Segurança de IA",
+  role: "Analista de Sistemas | Governança de TI | Banco de Dados e SQL",
   shortBio:
-    "Analista de Sistemas em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino experiência prática na linha de frente de redes e servidores corporativos com engenharia de software focada em segurança por padrão, cloud e conformidade com a LGPD.",
+    "Trabalho como analista de sistemas em medicina diagnóstica, em Goiânia. Sou formado em ADS e estou cursando Engenharia de Software. No dia a dia, organizo processos, cuido de integrações e banco de dados e ajudo a manter a operação segura e rastreável.",
   location: "Brasil",
   email: "wallisonoficial85@gmail.com",
   github: "https://github.com/WallisonWS",
-  linkedin: "https://www.linkedin.com/in/osintpaw/",
+  linkedin: "https://www.linkedin.com/in/wallisonws/",
   hub3d: "https://wallisonws.github.io/WallisonWS/?lang=pt",
   sponsors: "https://github.com/sponsors/WallisonWS",
   portfolioUrl: "https://wallison-dev.vercel.app/",
@@ -350,10 +350,10 @@ export const EDUCATION = [
   {
     period: "Em andamento",
     status: "Cursando",
-    title: "Pós-graduação em Engenharia de Software",
-    institution: "Especialização Lato Sensu",
+    title: "Engenharia de Software",
+    institution: "Em andamento",
     description:
-      "Arquitetura de software, qualidade, engenharia de sistemas distribuídos, práticas DevSecOps e design escalável.",
+      "Estudos em arquitetura de software, qualidade e sistemas distribuídos, aplicados ao trabalho com sistemas e processos.",
   },
   {
     period: "Concluído",
@@ -387,7 +387,7 @@ export const EXPERIENCE = [
     role: "Infraestrutura, Redes & Segurança",
     sector: "Operação Corporativa & Zero-Trust",
     description:
-      "Vivência prática na linha de frente sustentando redes e servidores corporativos: firewalls FortiGate e pfSense, switches Aruba, segmentação em VLANs, Active Directory, Wi-Fi UniFi, virtualização XCP-ng, Linux/FreeBSD, VoIP Asterisk e automação em Python e PowerShell.",
+      "Trabalhei com redes e servidores corporativos: firewalls FortiGate e pfSense, switches Aruba, segmentação em VLANs, Active Directory, Wi-Fi UniFi, virtualização XCP-ng, Linux/FreeBSD, VoIP Asterisk e automação em Python e PowerShell.",
     highlights: ["FortiGate & pfSense", "Aruba & VLANs", "Active Directory", "XCP-ng & Linux"],
   },
   {

@@ -80,7 +80,7 @@ export default function PortfolioContainer() {
               className="lg:col-span-7 flex flex-col gap-6"
             >
               <span className="font-mono text-xs font-medium text-[#EFBE74] uppercase tracking-[0.12em]">
-                Analista de Sistemas · Infraestrutura Zero-Trust · Segurança de IA
+                Analista de Sistemas | Governança de TI | Processos e Segurança da Informação
               </span>
 
               <h1 className="font-display text-5xl sm:text-6xl xl:text-[64px] font-normal text-[#E2E2E8] leading-[1.06] tracking-[-0.025em] text-balance">
@@ -88,7 +88,7 @@ export default function PortfolioContainer() {
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#D3C4B4] max-w-2xl leading-[1.65]">
-                Analista de Sistemas em medicina diagnóstica no Brasil, graduado em ADS e pós-graduando em Engenharia de Software. Combino vivência real em redes e servidores corporativos com engenharia de software focada em segurança por padrão e conformidade com a LGPD.
+                Trabalho como analista de sistemas em medicina diagnóstica, em Goiânia. Sou formado em ADS e estou cursando Engenharia de Software. Minha base vem de redes e infraestrutura, e hoje aplico isso em processos, integrações, banco de dados e segurança da informação.
               </p>
 
               {/* High-Signal Scannable Stack Chips (Stitch UX Audit) */}
@@ -148,7 +148,7 @@ export default function PortfolioContainer() {
                   rel="noopener noreferrer"
                   className="text-[#EFBE74] hover:underline"
                 >
-                  LinkedIn (osintpaw) ↗
+                  LinkedIn ↗
                 </a>
                 <a
                   href={PROFILE.github}
