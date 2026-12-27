@@ -1,17 +1,26 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import dynamic from "next/dynamic"
 import * as THREE from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
 import { Box, ExternalLink, Github, RotateCcw } from "lucide-react"
 import { FEATURED_PROJECTS, type PortfolioProject } from "@/lib/portfolio-data"
-import CyberHologram from "@/components/portfolio/cyber-hologram"
+
+const CyberHologram = dynamic(() => import("@/components/portfolio/cyber-hologram"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[290px] bg-[#0C0E12] flex items-center justify-center font-mono text-xs text-[#9B8F7F]">
+      Carregando console CLI...
+    </div>
+  ),
+})
 
 const PROJECT_THUMBS: Record<string, string> = {
-  "headroom-shield": "/images/headroom-shield.jpg",
-  "cloud-iam-zero-trust": "/images/cloud-iam-zero-trust.jpg",
-  "aegis-llm-guard": "/images/aegis-llm-guard.jpg",
-  "sre-osv-sentinel": "/images/sre-osv-sentinel.jpg",
+  "headroom-shield": "/images/headroom-shield-thumb.webp",
+  "cloud-iam-zero-trust": "/images/cloud-iam-zero-trust-thumb.webp",
+  "aegis-llm-guard": "/images/aegis-llm-guard-thumb.webp",
+  "sre-osv-sentinel": "/images/sre-osv-sentinel-thumb.webp",
 }
 
 interface HoverTooltip {
@@ -39,13 +48,17 @@ export default function HeroThreeCore() {
     const canvas = canvasRef.current
     if (!container || !canvas) return
 
+    const isMobile =
+      window.innerWidth < 768 ||
+      window.matchMedia("(pointer: coarse)").matches
+
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: !isMobile || (window.devicePixelRatio || 1) < 2,
         alpha: true,
-        powerPreference: "high-performance",
+        powerPreference: isMobile ? "default" : "high-performance",
       })
     } catch {
       return
@@ -57,7 +70,7 @@ export default function HeroThreeCore() {
     })
 
     const initial = getSize()
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75))
     renderer.setSize(initial.w, initial.h, false)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.15
@@ -66,9 +79,16 @@ export default function HeroThreeCore() {
     const camera = new THREE.PerspectiveCamera(38, initial.w / initial.h, 0.1, 100)
     camera.position.set(0, 0.08, 7.1)
 
-    const pmrem = new THREE.PMREMGenerator(renderer)
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
-    scene.environment = envTarget.texture
+    let pmrem: THREE.PMREMGenerator | null = null
+    let envTarget: THREE.WebGLRenderTarget | null = null
+    if (!isMobile) {
+      pmrem = new THREE.PMREMGenerator(renderer)
+      envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
+      scene.environment = envTarget.texture
+    } else {
+      // Lightweight 3-point hemisphere ambient on mobile avoids synchronous PMREM cubemap stall
+      scene.add(new THREE.HemisphereLight(0xefbe74, 0x161922, 1.35))
+    }
 
     // Warm brushed brass tungsten key + cool architectural rim + mouse specular light
     const warmKey = new THREE.DirectionalLight(0xefbe74, 2.6)
@@ -99,19 +119,30 @@ export default function HeroThreeCore() {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat)
     root.add(coreMesh)
 
-    // Smoked optical glass refractive shell
+    // Smoked optical glass shell (single-pass clearcoat on mobile to skip heavy transmission FBO pass)
     const glassGeo = new THREE.OctahedronGeometry(1.5, 1)
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd3c4b4,
-      metalness: 0.08,
-      roughness: 0.08,
-      transmission: 0.72,
-      thickness: 1.4,
-      ior: 1.52,
-      transparent: true,
-      opacity: 0.85,
-      flatShading: true,
-    })
+    const glassMat = isMobile
+      ? new THREE.MeshPhysicalMaterial({
+          color: 0xd3c4b4,
+          metalness: 0.15,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          transparent: true,
+          opacity: 0.42,
+          flatShading: true,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          color: 0xd3c4b4,
+          metalness: 0.08,
+          roughness: 0.08,
+          transmission: 0.72,
+          thickness: 1.4,
+          ior: 1.52,
+          transparent: true,
+          opacity: 0.85,
+          flatShading: true,
+        })
     const glassMesh = new THREE.Mesh(glassGeo, glassMat)
     root.add(glassMesh)
 
@@ -127,7 +158,7 @@ export default function HeroThreeCore() {
     root.add(cageLines)
 
     // Custom GLSL Fresnel Volumetric Brushed-Brass Aura Shell
-    const fresnelGeo = new THREE.IcosahedronGeometry(1.64, 3)
+    const fresnelGeo = new THREE.IcosahedronGeometry(1.64, isMobile ? 2 : 3)
     const fresnelMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -171,7 +202,8 @@ export default function HeroThreeCore() {
     root.add(fresnelShell)
 
     // Custom GLSL Procedural Topographic Horizon Grid Plane
-    const gridGeo = new THREE.PlaneGeometry(11.5, 11.5, 42, 42)
+    const gridSegs = isMobile ? 20 : 36
+    const gridGeo = new THREE.PlaneGeometry(11.5, 11.5, gridSegs, gridSegs)
     const gridMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -225,7 +257,7 @@ export default function HeroThreeCore() {
       metalness: 0.92,
       roughness: 0.22,
     })
-    const ring1Geo = new THREE.TorusGeometry(2.22, 0.02, 16, 128)
+    const ring1Geo = new THREE.TorusGeometry(2.22, 0.02, isMobile ? 10 : 16, isMobile ? 64 : 112)
     const ring1 = new THREE.Mesh(ring1Geo, ringMat1)
     ring1.rotation.set(1.12, 0.4, 0)
     root.add(ring1)
@@ -235,7 +267,7 @@ export default function HeroThreeCore() {
       metalness: 0.85,
       roughness: 0.28,
     })
-    const ring2Geo = new THREE.TorusGeometry(2.62, 0.013, 14, 128)
+    const ring2Geo = new THREE.TorusGeometry(2.62, 0.013, isMobile ? 8 : 14, isMobile ? 64 : 112)
     const ring2 = new THREE.Mesh(ring2Geo, ringMat2)
     ring2.rotation.set(-0.68, 0.85, 0.25)
     root.add(ring2)
@@ -442,8 +474,36 @@ export default function HeroThreeCore() {
 
     const clock = new THREE.Clock()
     let rafId = 0
+    let isInView = true
+    let isTabVisible = !document.hidden
+
+    const shouldRender = () => isInView && isTabVisible
+
+    const startLoop = () => {
+      if (!rafId && shouldRender()) {
+        clock.getDelta()
+        rafId = requestAnimationFrame(animate)
+      }
+    }
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true
+        if (isInView) startLoop()
+      },
+      { threshold: 0.05 }
+    )
+    intersectionObserver.observe(container)
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden
+      if (isTabVisible) startLoop()
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange)
 
     const animate = () => {
+      rafId = 0
+      if (!shouldRender()) return
       const t = clock.getElapsedTime()
 
       if (!isDragging) {
@@ -484,17 +544,19 @@ export default function HeroThreeCore() {
       rafId = requestAnimationFrame(animate)
     }
 
-    animate()
+    startLoop()
 
     return () => {
       cancelAnimationFrame(rafId)
+      intersectionObserver.disconnect()
+      document.removeEventListener("visibilitychange", onVisibilityChange)
       resizeObserver.disconnect()
       canvas.removeEventListener("pointerdown", onPointerDown)
       canvas.removeEventListener("pointermove", onPointerMove)
       canvas.removeEventListener("pointerup", onPointerUp)
       canvas.removeEventListener("pointerleave", onPointerLeave)
-      envTarget.dispose()
-      pmrem.dispose()
+      envTarget?.dispose()
+      pmrem?.dispose()
       disposableGeos.forEach((g) => g.dispose())
       disposableMats.forEach((m) => m.dispose())
       renderer.dispose()
@@ -620,6 +682,9 @@ export default function HeroThreeCore() {
                 <img
                   src={activeThumb}
                   alt={selectedProject.title}
+                  width={96}
+                  height={80}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

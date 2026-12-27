@@ -117,6 +117,24 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
       className={`dark ${alata.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-cinema-backdrop-mobile.webp"
+          type="image/webp"
+          media="(max-width: 768px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-cinema-backdrop.webp"
+          type="image/webp"
+          media="(min-width: 769px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="bg-[#111317] text-[#E2E2E8] font-sans antialiased selection:bg-[#EFBE74] selection:text-[#432C00]">
         <script
           type="application/ld+json"

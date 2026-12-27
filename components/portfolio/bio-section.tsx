@@ -35,8 +35,11 @@ export default function BioSection() {
             <SpotlightCard tone="default" className="group">
               <div className="overflow-hidden border-b border-[#4F4539]">
                 <img
-                  src="/images/workspace-editorial.jpg"
+                  src="/images/workspace-editorial.webp"
                   alt="Bancada minimalista de engenharia de software e redes"
+                  width={1120}
+                  height={630}
+                  decoding="async"
                   className="w-full h-64 object-cover brightness-[0.92] contrast-[1.04] transition-transform duration-500 group-hover:scale-[1.02]"
                   loading="lazy"
                 />
@@ -116,8 +119,11 @@ export default function BioSection() {
               <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
                 <div className="sm:col-span-5 overflow-hidden border-b sm:border-b-0 sm:border-r border-[#4F4539]">
                   <img
-                    src="/images/architecture-banner.jpg"
+                    src="/images/architecture-banner.webp"
                     alt="Detalhe macro industrial de alumínio anodizado, vidro óptico e latão"
+                    width={1120}
+                    height={630}
+                    decoding="async"
                     className="w-full h-44 sm:h-full object-cover brightness-[0.9] contrast-[1.06] transition-transform duration-500 group-hover:scale-[1.03]"
                     loading="lazy"
                   />

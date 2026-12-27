@@ -1,20 +1,45 @@
 "use client"
 
-import { motion, useScroll, useSpring } from "framer-motion"
+import { useEffect, useRef } from "react"
 
 export function ScrollProgressRail() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  })
+  const barRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    let rafId = 0
+
+    const update = () => {
+      rafId = 0
+      const el = barRef.current
+      if (!el) return
+      const doc = document.documentElement
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      el.style.transform = `scaleX(${progress})`
+    }
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
 
   return (
-    <motion.div
+    <div
+      ref={barRef}
       aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed top-16 left-0 right-0 h-[2px] bg-[#EFBE74] origin-left z-50 pointer-events-none"
+      style={{ transform: "scaleX(0)" }}
+      className="fixed top-16 left-0 right-0 h-[2px] bg-[#EFBE74] origin-left z-50 pointer-events-none will-change-transform"
     />
   )
 }

@@ -57,7 +57,7 @@ export default function ThreeBackground() {
       return
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
     renderer.setSize(window.innerWidth, window.innerHeight)
 
     const scene = new THREE.Scene()
@@ -177,8 +177,20 @@ export default function ThreeBackground() {
 
     const clock = new THREE.Clock()
     let rafId = 0
+    let isTabVisible = !document.hidden
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden
+      if (isTabVisible && !prefersReducedMotion && !rafId) {
+        clock.getDelta()
+        rafId = requestAnimationFrame(animate)
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibility)
 
     const animate = () => {
+      rafId = 0
+      if (!isTabVisible) return
       const t = clock.getElapsedTime()
 
       smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.055
@@ -246,6 +258,7 @@ export default function ThreeBackground() {
 
     return () => {
       cancelAnimationFrame(rafId)
+      document.removeEventListener("visibilitychange", handleVisibility)
       window.removeEventListener("pointermove", handlePointerMove)
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("resize", handleResize)
@@ -264,13 +277,6 @@ export default function ThreeBackground() {
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="w-full h-full block" />
-      {/* Subtle 35mm cinema film grain */}
-      <div
-        className="absolute inset-0 opacity-[0.03] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        }}
-      />
     </div>
   )
 }

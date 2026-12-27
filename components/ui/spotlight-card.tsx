@@ -33,6 +33,7 @@ export function SpotlightCard({
   const [hovered, setHovered] = useState(false)
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.buttons !== 0) return
     const el = ref.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -54,7 +55,7 @@ export function SpotlightCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-200 z-10"
+        className="hidden md:block pointer-events-none absolute -inset-px transition-opacity duration-200 z-10"
         style={{
           opacity: hovered ? 1 : 0,
           background: `radial-gradient(440px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 65%)`,

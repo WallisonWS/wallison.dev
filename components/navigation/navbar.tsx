@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { Menu, X, Command, FileText } from "lucide-react"
 import { PROFILE } from "@/lib/portfolio-data"
@@ -155,53 +154,45 @@ export const Navbar = () => {
       </header>
       <ScrollProgressRail />
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-[#0C0E12]/98 border-b border-[#4F4539] p-4 lg:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`w-full px-3.5 py-2.5 rounded-[4px] text-left text-sm transition-colors ${
-                    activeSection === item.id
-                      ? "bg-[#1E2024] text-[#EFBE74] border border-[#4F4539]"
-                      : "text-[#D3C4B4] hover:text-[#E2E2E8]"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <a
-                  href={PROFILE.cvPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[4px] bg-[#1E2024] border border-[#4F4539] text-[#E2E2E8] text-xs font-mono uppercase tracking-wider"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#EFBE74]" />
-                  CV (PDF)
-                </a>
-                <a
-                  href={PROFILE.hub3d}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-3 py-2.5 rounded-[4px] bg-[#EFBE74] text-[#432C00] text-xs font-mono font-semibold uppercase tracking-wider"
-                >
-                  Hub 3D ↗
-                </a>
-              </div>
+      {isMobileMenuOpen && (
+        <div className="fixed top-16 left-0 right-0 z-50 bg-[#0C0E12] border-b border-[#4F4539] p-4 shadow-2xl lg:hidden">
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`w-full px-3.5 py-2.5 rounded-[4px] text-left text-sm transition-colors ${
+                  activeSection === item.id
+                    ? "bg-[#1E2024] text-[#EFBE74] border border-[#4F4539]"
+                    : "text-[#D3C4B4] hover:text-[#E2E2E8]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <a
+                href={PROFILE.cvPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[4px] bg-[#1E2024] border border-[#4F4539] text-[#E2E2E8] text-xs font-mono uppercase tracking-wider"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#EFBE74]" />
+                CV (PDF)
+              </a>
+              <a
+                href={PROFILE.hub3d}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-3 py-2.5 rounded-[4px] bg-[#EFBE74] text-[#432C00] text-xs font-mono font-semibold uppercase tracking-wider"
+              >
+                Hub 3D ↗
+              </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   )
 }

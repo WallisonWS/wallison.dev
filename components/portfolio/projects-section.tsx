@@ -11,10 +11,10 @@ import {
 } from "@/lib/portfolio-data"
 
 const FEATURED_IMAGES: Record<string, string> = {
-  "headroom-shield": "/images/headroom-shield.jpg",
-  "cloud-iam-zero-trust": "/images/cloud-iam-zero-trust.jpg",
-  "aegis-llm-guard": "/images/aegis-llm-guard.jpg",
-  "sre-osv-sentinel": "/images/sre-osv-sentinel.jpg",
+  "headroom-shield": "/images/headroom-shield.webp",
+  "cloud-iam-zero-trust": "/images/cloud-iam-zero-trust.webp",
+  "aegis-llm-guard": "/images/aegis-llm-guard.webp",
+  "sre-osv-sentinel": "/images/sre-osv-sentinel.webp",
 }
 
 const FEATURED_META: Record<string, { span: string; domain: string; subtitle: string; height: string }> = {
@@ -115,6 +115,9 @@ export default function ProjectsSection() {
                       <img
                         src={imgSrc}
                         alt={project.title}
+                        width={1120}
+                        height={630}
+                        decoding="async"
                         className="w-full h-full object-cover object-center brightness-[0.92] contrast-[1.04] transition-transform duration-500 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
